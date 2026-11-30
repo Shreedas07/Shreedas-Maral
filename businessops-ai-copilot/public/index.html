@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BusinessOps AI Copilot - AI-assisted controlling, KPI analysis and workflow automation portfolio application.">
+<title>BusinessOps AI Copilot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--navy:#0b1f3a;--navy2:#142f50;--gold:#d4af37;--bg:#f3f6fa;--white:#fff;--text:#243449;--muted:#718096;--line:#e4eaf1;--green:#16845b;--red:#c84b55;--amber:#b17b16;--shadow:0 12px 30px rgba(15,35,60,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{background:var(--navy);color:white;padding:25px 17px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;gap:12px;align-items:center;padding:3px 8px}.brand-mark{width:39px;height:39px;border-radius:11px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:19px}.brand strong{font:800 16px Manrope}.brand small{display:block;color:#aebdd0;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}.nav-label{font-size:10px;color:#8ea1b8;letter-spacing:1.5px;padding:0 11px;text-transform:uppercase}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#d3dce7;text-align:left;padding:12px;border-radius:8px;font-size:13px}.nav button.active,.nav button:hover{background:#1b3b60;color:white}.nav button span{display:inline-block;width:25px;color:var(--gold)}.side-note{margin-top:auto;background:#142f50;border:1px solid #294664;padding:14px;border-radius:10px;font-size:11px;color:#c5d1df;line-height:1.6}.side-note b{color:#f0d77f}.main{min-width:0}.topbar{height:74px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:5}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--navy)}.top-actions{display:flex;align-items:center;gap:10px}.pill{font-size:11px;padding:7px 10px;border-radius:30px;background:#edf6f1;color:var(--green);font-weight:700}.avatar{width:34px;height:34px;border-radius:50%;background:#e8edf4;color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:12px}.content{padding:30px 34px;max-width:1500px;margin:auto}.page{display:none}.page.active{display:block}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:25px}.eyebrow{color:#a27e16;font-size:10px;letter-spacing:1.7px;font-weight:800;text-transform:uppercase}.page-head h1{font:800 clamp(25px,3vw,32px) Manrope;color:var(--navy);margin:7px 0}.page-head p{color:var(--muted);margin:0;font-size:13px}.btn{border:0;border-radius:7px;padding:10px 14px;font-weight:700;font-size:12px;display:inline-flex;align-items:center;gap:8px}.btn-gold{background:var(--gold);color:var(--navy)}.btn-dark{background:var(--navy);color:white}.btn-light{background:#edf1f6;color:var(--navy)}.btn-outline{background:white;border:1px solid var(--line);color:var(--navy)}.grid{display:grid;gap:17px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:19px;box-shadow:var(--shadow);min-width:0}.kpi-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;font-weight:600}.kpi-icon{width:30px;height:30px;border-radius:8px;background:#f7f2df;color:#9a761b;display:grid;place-items:center}.kpi-value{font:800 26px Manrope;color:var(--navy);margin:13px 0 4px}.kpi-foot{font-size:10px;color:var(--muted)}.positive{color:var(--green);font-weight:700}.negative{color:var(--red);font-weight:700}.dashboard-grid{grid-template-columns:1.55fr 1fr}.card-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.card-title h3{font:700 14px Manrope;color:var(--navy);margin:0}.card-title small{font-size:10px;color:var(--muted)}.chart-wrap{height:250px;position:relative}.insight{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.insight:last-child{border:0}.insight-icon{width:29px;height:29px;border-radius:8px;background:#fff4df;color:#a77a13;display:grid;place-items:center;flex-shrink:0}.insight b{font-size:12px;color:var(--navy)}.insight p{font-size:11px;color:var(--muted);margin:4px 0 0;line-height:1.5}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:11px}th{text-align:left;color:var(--muted);font-weight:700;background:#f8fafc}th,td{padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}.status{font-size:10px;font-weight:700;padding:5px 8px;border-radius:20px}.status.high{background:#fff0f0;color:var(--red)}.status.medium{background:#fff6e5;color:var(--amber)}.status.low{background:#eaf6ef;color:var(--green)}.two-col{grid-template-columns:1fr 1fr}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px}.field label{font-size:11px;font-weight:700;color:var(--navy)}.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:7px;padding:10px;background:white;color:var(--text);font-size:12px;min-width:0}.field textarea{min-height:110px;resize:vertical}.field.full{grid-column:1/-1}.muted{color:var(--muted);font-size:11px;line-height:1.6}.chat-shell{display:grid;grid-template-columns:1fr 290px;gap:17px}.chat-card{display:flex;flex-direction:column;min-height:570px}.chat-log{flex:1;display:flex;flex-direction:column;gap:13px;padding:5px 0 18px}.bubble{max-width:85%;padding:12px 14px;border-radius:11px;font-size:12px;line-height:1.6;white-space:pre-wrap}.bubble.ai{background:#f1f5f9;color:var(--text);align-self:flex-start}.bubble.user{background:var(--navy);color:white;align-self:flex-end}.chat-input{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:14px}.chat-input input{flex:1;border:1px solid var(--line);border-radius:7px;padding:12px;font-size:12px}.quick-prompts{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}.quick-prompts button{background:#f5f7fa;border:1px solid var(--line);border-radius:20px;padding:7px 10px;font-size:10px;color:var(--navy)}.integration{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}.integration:last-child{border:0}.integration .symbol{width:38px;height:38px;border-radius:9px;background:#eef2f7;display:grid;place-items:center;font-weight:900;color:var(--navy)}.integration b{font-size:12px;color:var(--navy)}.integration p{margin:4px 0 0;color:var(--muted);font-size:10px;line-height:1.5}.integration .state{margin-left:auto;font-size:10px;color:var(--amber);font-weight:700}.toast{position:fixed;bottom:22px;right:22px;background:var(--navy);color:white;padding:12px 16px;border-radius:8px;font-size:12px;box-shadow:var(--shadow);display:none;z-index:20}.upload-zone{border:1.5px dashed #cbd5e1;background:#fafbfd;border-radius:10px;padding:28px;text-align:center}.upload-zone input{max-width:100%;font-size:11px}.footer-note{margin-top:20px;text-align:center;color:#9aa6b5;font-size:10px}.mobile-menu{display:none}
+@media(max-width:1050px){.app{grid-template-columns:210px 1fr}.kpis{grid-template-columns:repeat(2,1fr)}.dashboard-grid,.chat-shell{grid-template-columns:1fr}}
+@media(max-width:720px){.app{display:block}.sidebar{display:none}.topbar{padding:0 16px}.content{padding:22px 16px}.kpis{grid-template-columns:1fr 1fr}.two-col{grid-template-columns:1fr}.page-head{flex-direction:column}.mobile-menu{display:inline-flex}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">B</div><div><strong>BusinessOps AI</strong><small>CONTROLLING COPILOT</small></div></div>
+  <div class="nav-label">Workspace</div>
+  <nav class="nav">
+    <button class="active" data-page="overview"><span>▦</span>Overview</button>
+    <button data-page="performance"><span>◫</span>KPI Performance</button>
+    <button data-page="copilot"><span>✧</span>AI Copilot</button>
+    <button data-page="automation"><span>↗</span>Automation Centre</button>
+    <button data-page="data"><span>⇧</span>Data & Integrations</button>
+  </nav>
+  <div class="side-note"><b>Portfolio demonstration</b><br>This workspace uses illustrative sample data. Connect approved business systems before operational use.</div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div class="crumb"><span class="mobile-menu">☰ &nbsp;</span>Workspace / <b id="crumbName">Overview</b></div>
+    <div class="top-actions"><span class="pill">● Demo environment</span><div class="avatar">SM</div></div>
+  </header>
+  <div class="content">
+    <section class="page active" id="page-overview">
+      <div class="page-head"><div><div class="eyebrow">BUSINESS PERFORMANCE INTELLIGENCE</div><h1>Good morning, Shreedas</h1><p>Your controlling and operations snapshot for the current reporting period.</p></div><button class="btn btn-gold" onclick="showPage('copilot')">✧ Ask AI Copilot</button></div>
+      <div class="grid kpis">
+        <div class="card"><div class="kpi-top">Revenue <span class="kpi-icon">€</span></div><div class="kpi-value">€2.48M</div><div class="kpi-foot"><span class="positive">↑ 4.8%</span> vs. previous period</div></div>
+        <div class="card"><div class="kpi-top">Operating costs <span class="kpi-icon">↘</span></div><div class="kpi-value">€1.72M</div><div class="kpi-foot"><span class="negative">↑ 7.2%</span> vs. previous period</div></div>
+        <div class="card"><div class="kpi-top">Gross margin <span class="kpi-icon">%</span></div><div class="kpi-value">30.6%</div><div class="kpi-foot"><span class="negative">↓ 1.1 pp</span> vs. previous period</div></div>
+        <div class="card"><div class="kpi-top">Open actions <span class="kpi-icon">✓</span></div><div class="kpi-value">12</div><div class="kpi-foot"><span class="positive">4 due this week</span> across 3 teams</div></div>
+      </div>
+      <div class="grid dashboard-grid">
+        <div class="card"><div class="card-title"><h3>Revenue vs. Operating Costs</h3><small>Illustrative · EUR</small></div><div class="chart-wrap"><canvas id="trendChart"></canvas></div></div>
+        <div class="card"><div class="card-title"><h3>AI-generated management signals</h3><small>Demo insights</small></div>
+          <div class="insight"><div class="insight-icon">!</div><div><b>Cost growth is outpacing revenue</b><p>Operating costs increased 7.2% while revenue grew 4.8%. Review the largest cost centres and volume drivers.</p></div></div>
+          <div class="insight"><div class="insight-icon">↘</div><div><b>Gross margin pressure</b><p>Margin declined by 1.1 percentage points. Validate material, freight and product-mix effects before concluding root cause.</p></div></div>
+          <div class="insight"><div class="insight-icon">✓</div><div><b>Action follow-up required</b><p>Four corrective actions are due this week. Confirm owners and due dates in the action tracker.</p></div></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:17px"><div class="card-title"><h3>Priority variance watchlist</h3><button class="btn btn-light" onclick="showPage('performance')">View all KPIs →</button></div><div class="table-wrap"><table><thead><tr><th>Cost centre</th><th>Actual</th><th>Budget</th><th>Variance</th><th>Signal</th></tr></thead><tbody><tr><td>Production</td><td>€640,000</td><td>€600,000</td><td class="negative">+6.7%</td><td><span class="status high">Investigate</span></td></tr><tr><td>Logistics</td><td>€218,000</td><td>€205,000</td><td class="negative">+6.3%</td><td><span class="status medium">Review</span></td></tr><tr><td>Administration</td><td>€112,000</td><td>€118,000</td><td class="positive">−5.1%</td><td><span class="status low">Favourable</span></td></tr></tbody></table></div></div>
+      <div class="footer-note">Illustrative sample data for portfolio demonstration · Not actual company results</div>
+    </section>
+
+    <section class="page" id="page-performance">
+      <div class="page-head"><div><div class="eyebrow">CONTROLLING & ANALYSIS</div><h1>KPI Performance</h1><p>Review actuals, budgets, variances and operational indicators.</p></div><button class="btn btn-outline" onclick="downloadCSV()">↓ Export sample data</button></div>
+      <div class="grid two-col">
+        <div class="card"><div class="card-title"><h3>Financial KPI summary</h3><small>Current period</small></div><div class="table-wrap"><table><thead><tr><th>KPI</th><th>Actual</th><th>Plan</th><th>Variance</th></tr></thead><tbody id="kpiRows"></tbody></table></div></div>
+        <div class="card"><div class="card-title"><h3>Variance distribution</h3><small>Absolute %</small></div><div class="chart-wrap"><canvas id="varianceChart"></canvas></div></div>
+      </div>
+      <div class="card" style="margin-top:17px"><div class="card-title"><h3>Cost centre analysis</h3><small>Sample values · EUR</small></div><div class="table-wrap"><table><thead><tr><th>Cost centre</th><th>Owner</th><th>Actual (€)</th><th>Budget (€)</th><th>Variance (€)</th><th>Variance %</th><th>Priority</th></tr></thead><tbody id="costRows"></tbody></table></div></div>
+      <p class="muted">Variance convention: positive cost variance means actual costs exceed budget and is therefore unfavourable. Always confirm KPI definitions and sign conventions with Finance.</p>
+    </section>
+
+    <section class="page" id="page-copilot">
+      <div class="page-head"><div><div class="eyebrow">GENERATIVE AI FOR FINANCE & OPERATIONS</div><h1>AI Business Copilot</h1><p>Ask questions about performance, variances, reporting and operational improvements.</p></div><span class="pill">AI endpoint optional</span></div>
+      <div class="chat-shell">
+        <div class="card chat-card">
+          <div class="quick-prompts">
+            <button onclick="askQuick('Summarise the main performance risks in this dashboard.')">Summarise performance risks</button>
+            <button onclick="askQuick('Explain the cost variances and suggest what to investigate.')">Explain cost variances</button>
+            <button onclick="askQuick('Draft a concise management commentary for this period.')">Draft management commentary</button>
+            <button onclick="askQuick('Suggest corrective actions for the production cost overrun.')">Suggest corrective actions</button>
+          </div>
+          <div class="chat-log" id="chatLog"><div class="bubble ai">Hello Shreedas. I’m your BusinessOps Copilot. I can help interpret controlling KPIs, draft management commentary and structure follow-up actions. Ask a question or try one of the prompts above.\n\nDemo mode is active until an AI API key is configured on the server.</div></div>
+          <form class="chat-input" id="chatForm"><input id="chatInput" placeholder="Ask about costs, KPIs, variances or operations…" autocomplete="off"><button class="btn btn-dark">Send ↑</button></form>
+        </div>
+        <div class="card"><div class="card-title"><h3>Copilot context</h3><small>Current demo dataset</small></div><div class="insight"><div><b>Period</b><p>Current illustrative month</p></div></div><div class="insight"><div><b>Revenue</b><p>€2.48M · +4.8%</p></div></div><div class="insight"><div><b>Operating costs</b><p>€1.72M · +7.2%</p></div></div><div class="insight"><div><b>Gross margin</b><p>30.6% · −1.1 pp</p></div></div><p class="muted">AI responses are decision support, not financial approval. Validate source data and recommendations with accountable stakeholders.</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-automation">
+      <div class="page-head"><div><div class="eyebrow">MICROSOFT POWER AUTOMATE</div><h1>Automation Centre</h1><p>Connect workflow triggers for alerts, approvals and recurring reporting.</p></div><span class="pill">Webhook-ready</span></div>
+      <div class="grid two-col">
+        <div class="card"><div class="card-title"><h3>Trigger a workflow</h3><small>Power Automate</small></div>
+          <form id="automationForm" class="form-grid">
+            <div class="field"><label>Workflow</label><select id="flowType"><option value="variance_alert">Cost variance alert</option><option value="management_report">Management report request</option><option value="action_approval">Corrective action approval</option><option value="data_quality">Data quality exception</option></select></div>
+            <div class="field"><label>Priority</label><select id="flowPriority"><option>High</option><option selected>Medium</option><option>Low</option></select></div>
+            <div class="field"><label>Department</label><select id="flowDept"><option>Finance</option><option>Production</option><option>Procurement</option><option>Logistics</option><option>Engineering</option></select></div>
+            <div class="field"><label>Reference</label><input id="flowRef" value="CC-PROD-001"></div>
+            <div class="field full"><label>Business context</label><textarea id="flowMessage">Production costs are 6.7% above budget. Please review the variance, confirm the root cause and assign a corrective action owner.</textarea></div>
+            <div class="field full"><button class="btn btn-gold">Send workflow request →</button><p class="muted">Requires a Power Automate HTTP-trigger flow URL configured in the server environment. Without it, the request is logged in demo mode.</p></div>
+          </form>
+        </div>
+        <div class="card"><div class="card-title"><h3>Workflow catalogue</h3><small>Suggested implementation</small></div>
+          <div class="integration"><div class="symbol">!</div><div><b>Variance alert</b><p>Trigger when actual vs. budget exceeds a configurable threshold. Notify owner in Teams or email.</p></div><span class="state">Ready to connect</span></div>
+          <div class="integration"><div class="symbol">✓</div><div><b>Corrective action approval</b><p>Route action owner, due date and expected savings for manager approval.</p></div><span class="state">Ready to connect</span></div>
+          <div class="integration"><div class="symbol">▤</div><div><b>Monthly management pack</b><p>Schedule KPI summary, generate commentary and distribute approved report.</p></div><span class="state">Ready to connect</span></div>
+          <div class="integration"><div class="symbol">⇧</div><div><b>Data quality exception</b><p>Notify data owner when mandatory fields or validation checks fail.</p></div><span class="state">Ready to connect</span></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:17px"><div class="card-title"><h3>Recent workflow activity</h3><button class="btn btn-light" onclick="clearActivity()">Clear log</button></div><div class="table-wrap"><table><thead><tr><th>Time</th><th>Workflow</th><th>Reference</th><th>Priority</th><th>Status</th></tr></thead><tbody id="activityRows"><tr><td colspan="5" class="muted">No workflow requests submitted in this session.</td></tr></tbody></table></div></div>
+    </section>
+
+    <section class="page" id="page-data">
+      <div class="page-head"><div><div class="eyebrow">DATA FOUNDATION & CONNECTIVITY</div><h1>Data & Integrations</h1><p>Prepare source data and connect the application to approved business systems.</p></div></div>
+      <div class="grid two-col">
+        <div class="card"><div class="card-title"><h3>Upload a CSV dataset</h3><small>Browser preview</small></div>
+          <div class="upload-zone"><div style="font-size:28px">⇧</div><b style="font-size:13px;color:var(--navy)">Import controlling data</b><p class="muted">Select a CSV file with columns such as cost_centre, actual, budget, owner.</p><input type="file" id="csvFile" accept=".csv,text/csv"></div>
+          <div id="uploadPreview" class="muted" style="margin-top:14px">No file selected. Sample data remains active.</div>
+        </div>
+        <div class="card"><div class="card-title"><h3>Integration architecture</h3><small>Target design</small></div>
+          <div class="integration"><div class="symbol">SAP</div><div><b>SAP ERP / S/4HANA</b><p>Source financial actuals, cost centres, purchase orders and project data through approved exports or APIs.</p></div><span class="state">Planned</span></div>
+          <div class="integration"><div class="symbol">SQL</div><div><b>SQL data layer</b><p>Validated, governed data model for reporting and KPI calculations.</p></div><span class="state">Planned</span></div>
+          <div class="integration"><div class="symbol">AI</div><div><b>OpenAI API</b><p>Server-side generative AI for grounded KPI explanations and management commentary.</p></div><span class="state">Configure key</span></div>
+          <div class="integration"><div class="symbol">PA</div><div><b>Power Automate</b><p>HTTP-triggered flows for notifications, approvals and scheduled workflow orchestration.</p></div><span class="state">Configure URL</span></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:17px"><div class="card-title"><h3>Expected CSV structure</h3><button class="btn btn-outline" onclick="downloadCSV()">Download sample CSV</button></div><code style="font-size:11px;color:var(--navy)">cost_centre,owner,actual,budget,period</code><p class="muted">Example: Production,Operations,640000,600000,2026-11. Do not upload confidential or personal data to this public portfolio demo.</p></div>
+    </section>
+    <div class="footer-note">BusinessOps AI Copilot · Portfolio prototype · Sample data only · Built to demonstrate controlling, BI, AI and workflow automation</div>
+  </div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const sampleCosts=[
+ {centre:'Production',owner:'Operations',actual:640000,budget:600000,period:'2026-11'},
+ {centre:'Logistics',owner:'Supply Chain',actual:218000,budget:205000,period:'2026-11'},
+ {centre:'Administration',owner:'Finance',actual:112000,budget:118000,period:'2026-11'},
+ {centre:'Engineering',owner:'Engineering',actual:305000,budget:290000,period:'2026-11'},
+ {centre:'Procurement',owner:'Procurement',actual:176000,budget:180000,period:'2026-11'}
+];
+const financialKpis=[
+ {name:'Revenue',actual:'€2.48M',plan:'€2.37M',variance:'+4.8%',good:true},
+ {name:'Operating costs',actual:'€1.72M',plan:'€1.60M',variance:'+7.2%',good:false},
+ {name:'Gross margin',actual:'30.6%',plan:'31.7%',variance:'−1.1 pp',good:false},
+ {name:'Inventory-to-sales',actual:'18.4%',plan:'19.0%',variance:'−0.6 pp',good:true},
+ {name:'Book-to-bill',actual:'1.08',plan:'1.05',variance:'+0.03',good:true}
+];
+let activity=[];
+function showToast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',3000)}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+name).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('crumbName').textContent={overview:'Overview',performance:'KPI Performance',copilot:'AI Copilot',automation:'Automation Centre',data:'Data & Integrations'}[name];if(name==='performance')renderTables()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function money(n){return '€'+Number(n).toLocaleString('en-US')}
+function renderTables(){
+ document.getElementById('kpiRows').innerHTML=financialKpis.map(k=>`<tr><td>${k.name}</td><td>${k.actual}</td><td>${k.plan}</td><td class="${k.good?'positive':'negative'}">${k.variance}</td></tr>`).join('');
+ document.getElementById('costRows').innerHTML=sampleCosts.map(x=>{let v=(x.actual-x.budget)/x.budget*100;let level=v>5?'high':v>0?'medium':'low';return `<tr><td>${x.centre}</td><td>${x.owner}</td><td>${money(x.actual)}</td><td>${money(x.budget)}</td><td>${money(x.actual-x.budget)}</td><td class="${v>0?'negative':'positive'}">${v.toFixed(1)}%</td><td><span class="status ${level}">${level==='high'?'Investigate':level==='medium'?'Review':'Favourable'}</span></td></tr>`}).join('');
+}
+renderTables();
+new Chart(document.getElementById('trendChart'),{type:'line',data:{labels:['Jun','Jul','Aug','Sep','Oct','Nov'],datasets:[{label:'Revenue',data:[2.1,2.18,2.25,2.3,2.36,2.48],borderColor:'#d4af37',backgroundColor:'rgba(212,175,55,.12)',fill:true,tension:.35},{label:'Operating costs',data:[1.42,1.46,1.51,1.55,1.60,1.72],borderColor:'#183b60',backgroundColor:'rgba(24,59,96,.05)',fill:true,tension:.35}]},options:{maintainAspectRatio:false,plugins:{legend:{labels:{boxWidth:9,font:{size:10}}}},scales:{y:{ticks:{font:{size:9},callback:v=>'€'+v+'M'},grid:{color:'#eef1f5'}},x:{ticks:{font:{size:9}},grid:{display:false}}}}});
+new Chart(document.getElementById('varianceChart'),{type:'doughnut',data:{labels:['Production','Logistics','Engineering','Administration','Procurement'],datasets:[{data:[6.7,6.3,5.2,-5.1,-2.2],backgroundColor:['#c84b55','#d99a39','#d4af37','#16845b','#78a58f'],borderWidth:0}]},options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:9,font:{size:9}}}}}});
+function downloadCSV(){let rows=[['cost_centre','owner','actual','budget','period'],...sampleCosts.map(x=>[x.centre,x.owner,x.actual,x.budget,x.period])];let csv=rows.map(r=>r.join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='businessops-sample-controlling-data.csv';a.click();URL.revokeObjectURL(a.href)}
+function addBubble(text,who){let d=document.createElement('div');d.className='bubble '+who;d.textContent=text;document.getElementById('chatLog').appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'})}
+function localCopilot(q){
+ let s=q.toLowerCase();
+ if(s.includes('variance')||s.includes('cost')||s.includes('overrun'))return 'Demo analysis based on the illustrative dataset:\n\n• Production is €40,000 above budget (+6.7%).\n• Logistics is €13,000 above budget (+6.3%).\n• Engineering is €15,000 above budget (+5.2%).\n\nSuggested investigation: compare volume, price/rate, material usage, overtime, freight and one-off effects. Confirm the drivers with cost-centre owners before assigning corrective actions.';
+ if(s.includes('commentary')||s.includes('management'))return 'Management commentary (draft):\n\nRevenue is €2.48M, 4.8% above the comparison period. Operating costs increased 7.2%, outpacing revenue growth, while gross margin declined by 1.1 percentage points to 30.6%. The largest adverse cost-centre variances in the sample are Production (+6.7%), Logistics (+6.3%) and Engineering (+5.2%). Management should validate underlying volume, price, mix and efficiency drivers and agree time-bound actions with accountable owners.\n\nThis is a draft based on sample data; validate all figures and context before distribution.';
+ return 'Based on the illustrative dashboard, the main signal is that operating cost growth (+7.2%) exceeds revenue growth (+4.8%), accompanied by a 1.1 percentage-point decline in gross margin. Prioritise a driver-based review of Production, Logistics and Engineering. Separate price, volume, mix and efficiency effects, assign owners, and monitor corrective actions in the next reporting cycle. This is a demo response, not a conclusion about real company performance.';
+}
+async function askCopilot(q){
+ if(!q.trim())return;addBubble(q,'user');document.getElementById('chatInput').value='';
+ let waiting=document.createElement('div');waiting.className='bubble ai';waiting.textContent='Analysing the question…';document.getElementById('chatLog').appendChild(waiting);
+ try{let r=await fetch('/api/copilot',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,context:{revenue:'€2.48M (+4.8%)',operatingCosts:'€1.72M (+7.2%)',grossMargin:'30.6% (-1.1 pp)',costCentres:sampleCosts}})});if(!r.ok)throw new Error('AI endpoint not configured');let d=await r.json();waiting.textContent=d.answer||'No response returned.'}
+ catch(e){waiting.textContent=localCopilot(q)+'\n\n[Local demo mode — configure OPENAI_API_KEY and run the included server to enable live AI.]'}
+}
+function askQuick(q){askCopilot(q)}
+document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();askCopilot(document.getElementById('chatInput').value)});
+document.getElementById('automationForm').addEventListener('submit',async e=>{
+ e.preventDefault();let payload={workflow:document.getElementById('flowType').value,priority:document.getElementById('flowPriority').value,department:document.getElementById('flowDept').value,reference:document.getElementById('flowRef').value,message:document.getElementById('flowMessage').value,createdAt:new Date().toISOString()};
+ let status='Logged in demo mode';
+ try{let r=await fetch('/api/automation',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(r.ok){let d=await r.json();status=d.status||'Sent to Power Automate'}else throw new Error()}
+ catch(_){status='Demo log only — configure POWER_AUTOMATE_WEBHOOK_URL'}
+ activity.unshift({time:new Date().toLocaleString(),...payload,status});renderActivity();showToast(status);
+});
+function renderActivity(){document.getElementById('activityRows').innerHTML=activity.length?activity.map(a=>`<tr><td>${a.time}</td><td>${a.workflow}</td><td>${a.reference}</td><td>${a.priority}</td><td><span class="status ${a.status.includes('Demo')||a.status.includes('configure')?'medium':'low'}">${a.status}</span></td></tr>`).join(''):'<tr><td colspan="5" class="muted">No workflow requests submitted in this session.</td></tr>'}
+function clearActivity(){activity=[];renderActivity()}
+document.getElementById('csvFile').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{let lines=String(reader.result).split(/\r?\n/).filter(Boolean);let headers=lines[0].split(',');document.getElementById('uploadPreview').textContent=`Loaded ${f.name}: ${Math.max(0,lines.length-1)} data rows. Columns detected: ${headers.join(', ')}. This preview does not persist or upload the file.`;showToast('CSV preview loaded locally')};reader.readAsText(f)});
+</script>
+</body>
+</html>
