@@ -923,37 +923,47 @@ const translationsDE = {
   "Designed with professionalism, discipline and purpose.":"Mit Professionalität, Disziplin und Zielstrebigkeit gestaltet."
 };
 
+const originalTextNodes = new Map();
+const originalPlaceholders = new Map();
+
 function setLanguage(language) {
   const isGerman = language === 'de';
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  const nodes = [];
-  while (walker.nextNode()) nodes.push(walker.currentNode);
+  let node;
 
-  nodes.forEach(node => {
-    if (!node.dataset.originalText) node.dataset.originalText = node.nodeValue;
-    const original = node.dataset.originalText;
+  while ((node = walker.nextNode())) {
+    if (!originalTextNodes.has(node)) {
+      originalTextNodes.set(node, node.nodeValue);
+    }
+    const original = originalTextNodes.get(node);
     const trimmed = original.trim();
-    if (!trimmed) return;
+    if (!trimmed) continue;
+
     const translated = isGerman ? translationsDE[trimmed] : trimmed;
     if (translated !== undefined) {
       const leading = original.match(/^\s*/)?.[0] || '';
       const trailing = original.match(/\s*$/)?.[0] || '';
       node.nodeValue = leading + translated + trailing;
     }
-  });
+  }
 
   document.querySelectorAll('[placeholder]').forEach(el => {
-    if (!el.dataset.originalPlaceholder) el.dataset.originalPlaceholder = el.placeholder;
-    el.placeholder = isGerman
-      ? (translationsDE[el.dataset.originalPlaceholder] || el.dataset.originalPlaceholder)
-      : el.dataset.originalPlaceholder;
+    if (!originalPlaceholders.has(el)) {
+      originalPlaceholders.set(el, el.getAttribute('placeholder'));
+    }
+    const original = originalPlaceholders.get(el);
+    el.setAttribute('placeholder',
+      isGerman ? (translationsDE[original] || original) : original
+    );
   });
 
   document.documentElement.lang = language;
-  document.getElementById('langEN').classList.toggle('active', !isGerman);
-  document.getElementById('langDE').classList.toggle('active', isGerman);
-  document.getElementById('langEN').setAttribute('aria-pressed', String(!isGerman));
-  document.getElementById('langDE').setAttribute('aria-pressed', String(isGerman));
+  const enButton = document.getElementById('langEN');
+  const deButton = document.getElementById('langDE');
+  enButton.classList.toggle('active', !isGerman);
+  deButton.classList.toggle('active', isGerman);
+  enButton.setAttribute('aria-pressed', String(!isGerman));
+  deButton.setAttribute('aria-pressed', String(isGerman));
 }
 
 document.getElementById('langEN').addEventListener('click', () => setLanguage('en'));
