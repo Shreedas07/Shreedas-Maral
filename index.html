@@ -88,6 +88,9 @@ nav {
 .nav-links a {font-size:13px;font-weight:600;color:var(--navy);}
 .nav-links a:hover {color:#b18a1d;}
 .menu-btn {display:none;background:none;border:0;font-size:23px;color:var(--navy);}
+.language-switch {display:flex;gap:5px;align-items:center;margin-left:4px;}
+.language-switch button {border:1px solid var(--border);background:white;color:var(--navy);padding:6px 9px;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer;}
+.language-switch button.active {background:var(--navy);border-color:var(--navy);color:white;}
 
 .hero {
   background:linear-gradient(120deg,#091b32,#153657);
@@ -267,6 +270,10 @@ footer a {color:white;}
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
     </div>
+    <div class="language-switch" aria-label="Choose language">
+      <button type="button" id="langEN" class="active" aria-pressed="true">EN</button>
+      <button type="button" id="langDE" aria-pressed="false">DE</button>
+    </div>
     <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">
       <i class="fa-solid fa-bars"></i>
     </button>
@@ -298,6 +305,7 @@ footer a {color:white;}
       <div class="hero-meta">
         <span><i class="fa-solid fa-location-dot"></i>Nürnberg, Germany</span>
         <span><i class="fa-solid fa-briefcase"></i>Open to Full-time Opportunities</span>
+        <span><i class="fa-solid fa-plane"></i>Willing to Relocate</span>
       </div>
     </div>
     <div>
@@ -796,6 +804,160 @@ document.querySelectorAll('.nav-links a').forEach(link => {
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();
+
+const translationsDE = {
+  "Home":"Startseite", "About":"Über mich", "Education":"Ausbildung",
+  "Experience":"Berufserfahrung", "Skills":"Kompetenzen", "Projects":"Projekte",
+  "Contact":"Kontakt",
+  "WELCOME TO MY PROFESSIONAL PORTFOLIO":"WILLKOMMEN IN MEINEM PROFESSIONELLEN PORTFOLIO",
+  "Hi, I'm ":"Hallo, ich bin ",
+  "Junior Controller | Business Intelligence | Data Analytics":"Junior Controller | Business Intelligence | Datenanalyse",
+  "I am a Business Analyst and Operations professional with experience in financial and operational controlling, KPI reporting, Power BI dashboards, cost analysis and process optimization. I turn complex business data into meaningful insights that support informed decisions.":"Ich bin Business Analyst mit Erfahrung im Finanz- und operativen Controlling, KPI-Reporting, Power-BI-Dashboards, Kostenanalyse und Prozessoptimierung. Ich verwandle komplexe Geschäftsdaten in aussagekräftige Erkenntnisse, die fundierte Entscheidungen unterstützen.",
+  "Download CV":"Lebenslauf herunterladen", "Contact Me":"Kontaktieren Sie mich",
+  "Nürnberg, Germany":"Nürnberg, Deutschland",
+  "Open to Full-time Opportunities":"Offen für Vollzeitpositionen",
+  "Willing to Relocate":"Umzugsbereit",
+  "Financial Controlling • Business Analytics • Operational Excellence":"Finanzcontrolling • Business Analytics • Operational Excellence",
+  "Get to know me":"Lernen Sie mich kennen", "About Me":"Über mich",
+  "Combining analytical thinking, technical knowledge and business understanding.":"Analytisches Denken, technisches Wissen und betriebswirtschaftliches Verständnis verbinden.",
+  "Turning Data Into Business Insights":"Daten in geschäftliche Erkenntnisse verwandeln",
+  "I am a Junior Controller with a background in business analytics, production engineering and operational excellence. My professional experience includes KPI and performance analysis, cost controlling, reporting automation, forecasting support and cross-functional collaboration.":"Ich bin Junior Controller mit einem Hintergrund in Business Analytics, Produktionstechnik und Operational Excellence. Meine Berufserfahrung umfasst KPI- und Leistungsanalysen, Kostencontrolling, Reporting-Automatisierung, Unterstützung bei Forecasts und bereichsübergreifende Zusammenarbeit.",
+  "I enjoy working with data, identifying opportunities for improvement and translating complex information into transparent reports that support business decisions. I am currently seeking a full-time opportunity where I can contribute my analytical and technical skills.":"Ich arbeite gerne mit Daten, identifiziere Verbesserungspotenziale und überführe komplexe Informationen in transparente Berichte, die Geschäftsentscheidungen unterstützen. Derzeit suche ich eine Vollzeitposition, in der ich meine analytischen und technischen Fähigkeiten einbringen kann.",
+  "My Professional Focus":"Meine fachlichen Schwerpunkte",
+  "Financial controlling, business intelligence, reporting, data integration and continuous process improvement.":"Finanzcontrolling, Business Intelligence, Reporting, Datenintegration und kontinuierliche Prozessverbesserung.",
+  "Finance":"Finanzen", "Controlling & Analysis":"Controlling & Analyse",
+  "Analytics":"Analytik", "BI & Reporting":"BI & Reporting",
+  "Technology":"Technologie", "Power BI & SAP":"Power BI & SAP",
+  "Operations":"Betrieb", "Process Excellence":"Prozessexzellenz",
+  "Academic journey":"Akademischer Werdegang", "Education":"Ausbildung",
+  "My educational foundation in operational excellence, engineering and business analytics.":"Meine akademische Grundlage in Operational Excellence, Ingenieurwesen und Business Analytics.",
+  "MBA – Operational Excellence":"MBA – Operational Excellence",
+  "Strategic & Financial Management":"Strategisches & Finanzmanagement",
+  "Business Analytics":"Business Analytics", "Supply Chain Management":"Supply-Chain-Management",
+  "Project Management & Process Improvement":"Projektmanagement & Prozessverbesserung",
+  "Bachelor in Production Engineering":"Bachelor in Produktionstechnik",
+  "Diploma in Mechanical Engineering":"Diplom in Maschinenbau",
+  "Career journey":"Beruflicher Werdegang", "Professional Experience":"Berufserfahrung",
+  "Practical experience across controlling, business intelligence, project management and operations.":"Praktische Erfahrung in den Bereichen Controlling, Business Intelligence, Projektmanagement und Operations.",
+  "Developed Power BI dashboards for revenue, inventory, production and operational KPIs.":"Entwicklung von Power-BI-Dashboards für Umsatz-, Bestands-, Produktions- und operative KPIs.",
+  "Analysed Operating Profit, Gross Profit, Inventory-to-Sales Ratio and Book-to-Bill.":"Analyse von Betriebsergebnis, Bruttogewinn, Lagerumschlag im Verhältnis zum Umsatz und Book-to-Bill.",
+  "Integrated SAP, SQL, Excel and SharePoint data into centralized reporting solutions.":"Integration von SAP-, SQL-, Excel- und SharePoint-Daten in zentrale Reporting-Lösungen.",
+  "Supported forecasting, planning and plan-versus-actual variance analysis.":"Unterstützung bei Forecasting, Planung und Soll-Ist-Abweichungsanalysen.",
+  "Standardized KPI definitions and reporting processes across international business units.":"Standardisierung von KPI-Definitionen und Reporting-Prozessen über internationale Geschäftsbereiche hinweg.",
+  "Automated reporting with Power Query, Power BI and Power Automate.":"Automatisierung des Reportings mit Power Query, Power BI und Power Automate.",
+  "Supported ESG reporting covering electricity, fuel and CO₂ metrics.":"Unterstützung des ESG-Reportings zu Strom-, Kraftstoff- und CO₂-Kennzahlen.",
+  "Developed and maintained Power BI dashboards for project controlling and KPI reporting.":"Entwicklung und Pflege von Power-BI-Dashboards für Projektcontrolling und KPI-Reporting.",
+  "Analysed project, production and cost data to evaluate efficiency and performance.":"Analyse von Projekt-, Produktions- und Kostendaten zur Bewertung von Effizienz und Leistung.",
+  "Monitored Prototype Costs, Unwanted Costs and Engineering Efficiency.":"Überwachung von Prototypenkosten, unerwünschten Kosten und Engineering-Effizienz.",
+  "Prepared project status reports and KPI evaluations for management reviews.":"Erstellung von Projektstatusberichten und KPI-Auswertungen für Management-Reviews.",
+  "Standardized reporting structures across Finance, Engineering, HR and Project Management.":"Standardisierung der Reporting-Strukturen in Finance, Engineering, HR und Projektmanagement.",
+  "Supported process improvement and data-driven decision-making.":"Unterstützung von Prozessverbesserungen und datenbasierten Entscheidungen.",
+  "Coordinated production and engineering projects from requirements through implementation.":"Koordination von Produktions- und Engineering-Projekten von der Anforderung bis zur Umsetzung.",
+  "Analysed production, project costs and operational data.":"Analyse von Produktions-, Projektkosten- und operativen Daten.",
+  "Created KPI evaluations for production efficiency and equipment utilization.":"Erstellung von KPI-Auswertungen zur Produktionseffizienz und Anlagenauslastung.",
+  "Supported cost breakdowns and project calculations.":"Unterstützung bei Kostenaufschlüsselungen und Projektkalkulationen.",
+  "Coordinated Engineering, Procurement, Production and Quality teams.":"Koordination der Bereiche Engineering, Einkauf, Produktion und Qualität.",
+  "Supported root-cause analysis, continuous improvement and production planning.":"Unterstützung von Ursachenanalysen, kontinuierlicher Verbesserung und Produktionsplanung.",
+  "Internship":"Praktikum",
+  "Supported KPI reporting, performance tracking and project documentation.":"Unterstützung des KPI-Reportings, der Leistungskontrolle und der Projektdokumentation.",
+  "Performed data validation and prepared structured reports.":"Durchführung von Datenvalidierungen und Erstellung strukturierter Berichte.",
+  "Supported technical project and documentation activities.":"Unterstützung technischer Projekt- und Dokumentationsaufgaben.",
+  "What I work with":"Meine Fachkenntnisse", "Skills & Expertise":"Kompetenzen & Fachwissen",
+  "A combination of financial knowledge, analytical capabilities and technical tools.":"Eine Kombination aus Finanzwissen, analytischen Fähigkeiten und technischen Werkzeugen.",
+  "Controlling & Business Analysis":"Controlling & Businessanalyse",
+  "Financial Controlling":"Finanzcontrolling", "KPI Analysis":"KPI-Analyse",
+  "Forecasting Support":"Forecast-Unterstützung", "Variance Analysis":"Abweichungsanalyse",
+  "Cost Analysis":"Kostenanalyse", "Management Reporting":"Management-Reporting",
+  "Dashboard Development":"Dashboard-Entwicklung", "Data Modelling":"Datenmodellierung",
+  "Data Validation":"Datenvalidierung", "ERP, Databases & Tools":"ERP, Datenbanken & Tools",
+  "Microsoft Excel":"Microsoft Excel", "Operations & Improvement":"Operations & Verbesserung",
+  "Supply Chain Analysis":"Supply-Chain-Analyse", "Inventory Monitoring":"Bestandsüberwachung",
+  "Production Analysis":"Produktionsanalyse", "Root Cause Analysis":"Ursachenanalyse",
+  "Process Optimization":"Prozessoptimierung", "Cross-functional Collaboration":"Bereichsübergreifende Zusammenarbeit",
+  "How I can contribute":"Mein möglicher Beitrag", "Professional Expertise":"Fachliche Schwerpunkte",
+  "Areas where I can contribute to business performance and operational efficiency.":"Bereiche, in denen ich zur Unternehmensleistung und operativen Effizienz beitragen kann.",
+  "Financial reporting, cost analysis, forecasting support and variance analysis.":"Finanzreporting, Kostenanalyse, Forecast-Unterstützung und Abweichungsanalyse.",
+  "Power BI & Reporting":"Power BI & Reporting",
+  "Business dashboards, KPI tracking and interactive data visualization.":"Business-Dashboards, KPI-Tracking und interaktive Datenvisualisierung.",
+  "KPI Performance Analysis":"KPI-Performanceanalyse",
+  "Monitoring business and operational metrics to support decisions.":"Überwachung betriebswirtschaftlicher und operativer Kennzahlen zur Entscheidungsunterstützung.",
+  "Cost Controlling":"Kostencontrolling",
+  "Project cost analysis, cost monitoring and optimization support.":"Projektkostenanalyse, Kostenüberwachung und Unterstützung bei Optimierungen.",
+  "Reporting Automation":"Reporting-Automatisierung",
+  "Streamlining recurring reporting with Power Query and Power Automate.":"Effizientere wiederkehrende Reportings mit Power Query und Power Automate.",
+  "Operational Excellence":"Operational Excellence",
+  "Process analysis, root-cause analysis and continuous improvement.":"Prozessanalyse, Ursachenanalyse und kontinuierliche Verbesserung.",
+  "Selected professional work":"Ausgewählte Projekte", "Featured Projects & Work Highlights":"Ausgewählte Projekte & Arbeitsschwerpunkte",
+  "Examples of analytical and reporting solutions developed through my professional experience.":"Beispiele für analytische Lösungen und Reporting-Lösungen aus meiner Berufspraxis.",
+  "EBOM Efficiency & Process Cost Reduction":"EBOM-Effizienz & Prozesskostenreduzierung",
+  "Optimised the EBOM creation and validation process through root-cause analysis, SAP ERP data extraction and Power BI dashboards. Focused on reducing process failures, avoiding unnecessary EBOM version creation costs and improving departmental tracking.":"Optimierung des EBOM-Erstellungs- und Validierungsprozesses durch Ursachenanalyse, SAP-ERP-Datenextraktion und Power-BI-Dashboards. Der Fokus lag auf der Reduzierung von Prozessfehlern, der Vermeidung unnötiger Kosten durch neue EBOM-Versionen und einer verbesserten Nachverfolgung zwischen den Abteilungen.",
+  "Process Optimisation":"Prozessoptimierung", "Fishbone Analysis":"Ishikawa-Analyse",
+  "View Project Details":"Projektdetails ansehen",
+  "Automated Reporting Solutions":"Automatisierte Reporting-Lösungen",
+  "Automation of recurring reporting processes, data validation and reporting workflows.":"Automatisierung wiederkehrender Reporting-Prozesse, Datenvalidierung und Reporting-Workflows.",
+  "SAP & SQL Data Integration":"SAP- & SQL-Datenintegration",
+  "Integration of SAP, SQL, Excel and SharePoint data into centralized reporting solutions.":"Integration von SAP-, SQL-, Excel- und SharePoint-Daten in zentrale Reporting-Lösungen.",
+  "Project Cost & Performance Analysis":"Projektkosten- & Leistungsanalyse",
+  "Analysis of project costs, prototype costs, engineering efficiency and operational performance indicators.":"Analyse von Projektkosten, Prototypenkosten, Engineering-Effizienz und operativen Leistungskennzahlen.",
+  "ESG & Sustainability Reporting":"ESG- & Nachhaltigkeitsreporting",
+  "Support for ESG analysis and reporting of electricity, fuel consumption and CO₂ metrics.":"Unterstützung bei ESG-Analysen und beim Reporting von Stromverbrauch, Kraftstoffverbrauch und CO₂-Kennzahlen.",
+  "Communication":"Kommunikation", "Languages":"Sprachen",
+  "Proficiency: C1":"Sprachniveau: C1", "Proficiency: B1":"Sprachniveau: B1",
+  "Beyond Work":"Außerhalb des Berufs", 
+  "I believe discipline, consistency and continuous learning are essential for personal and professional growth.":"Ich bin überzeugt, dass Disziplin, Beständigkeit und kontinuierliches Lernen wesentlich für die persönliche und berufliche Entwicklung sind.",
+  "Trekking":"Wandern", "Exercise & Fitness":"Sport & Fitness",
+  "Continuous Learning":"Kontinuierliches Lernen",
+  "\"Discipline is the key to success.\"":"„Disziplin ist der Schlüssel zum Erfolg.“",
+  "Let's connect":"Lassen Sie uns in Kontakt treten", "Open to full-time opportunities in Controlling, Finance and Business Intelligence.":"Offen für Vollzeitpositionen in Controlling, Finance und Business Intelligence.",
+  "Get In Touch":"Kontakt aufnehmen",
+  "Feel free to contact me for professional opportunities and collaboration.":"Kontaktieren Sie mich gerne bezüglich beruflicher Möglichkeiten und Zusammenarbeit.",
+  "Location":"Standort", "Find me on LinkedIn":"Finden Sie mich auf LinkedIn",
+  "Send Me a Message":"Nachricht senden", "Your Name":"Ihr Name",
+  "Enter your name":"Namen eingeben", "Your Email":"Ihre E-Mail-Adresse",
+  "Enter your email":"E-Mail-Adresse eingeben", "Subject":"Betreff",
+  "Enter subject":"Betreff eingeben", "Message":"Nachricht",
+  "Write your message...":"Schreiben Sie Ihre Nachricht...",
+  "Send Message":"Nachricht senden",
+  "This form opens your default email application. It does not send messages directly from the website.":"Dieses Formular öffnet Ihr Standard-E-Mail-Programm. Nachrichten werden nicht direkt über die Website versendet.",
+  ". All rights reserved.":". Alle Rechte vorbehalten.",
+  "Designed with professionalism, discipline and purpose.":"Mit Professionalität, Disziplin und Zielstrebigkeit gestaltet."
+};
+
+function setLanguage(language) {
+  const isGerman = language === 'de';
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+
+  nodes.forEach(node => {
+    if (!node.dataset.originalText) node.dataset.originalText = node.nodeValue;
+    const original = node.dataset.originalText;
+    const trimmed = original.trim();
+    if (!trimmed) return;
+    const translated = isGerman ? translationsDE[trimmed] : trimmed;
+    if (translated !== undefined) {
+      const leading = original.match(/^\s*/)?.[0] || '';
+      const trailing = original.match(/\s*$/)?.[0] || '';
+      node.nodeValue = leading + translated + trailing;
+    }
+  });
+
+  document.querySelectorAll('[placeholder]').forEach(el => {
+    if (!el.dataset.originalPlaceholder) el.dataset.originalPlaceholder = el.placeholder;
+    el.placeholder = isGerman
+      ? (translationsDE[el.dataset.originalPlaceholder] || el.dataset.originalPlaceholder)
+      : el.dataset.originalPlaceholder;
+  });
+
+  document.documentElement.lang = language;
+  document.getElementById('langEN').classList.toggle('active', !isGerman);
+  document.getElementById('langDE').classList.toggle('active', isGerman);
+  document.getElementById('langEN').setAttribute('aria-pressed', String(!isGerman));
+  document.getElementById('langDE').setAttribute('aria-pressed', String(isGerman));
+}
+
+document.getElementById('langEN').addEventListener('click', () => setLanguage('en'));
+document.getElementById('langDE').addEventListener('click', () => setLanguage('de'));
 </script>
 
 </body>
