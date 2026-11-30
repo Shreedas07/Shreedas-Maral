@@ -1,185 +1,974 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="BusinessOps AI Copilot - AI-assisted controlling, KPI analysis and workflow automation portfolio application.">
-<title>BusinessOps AI Copilot</title>
+<meta name="description" content="Shreedas Maral - Junior Controller, Business Intelligence and Data Analytics Professional based in Nürnberg, Germany.">
+<meta name="theme-color" content="#0b1f3a">
+<title>Shreedas Maral | Controller & Business Intelligence</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
 <style>
-:root{--navy:#0b1f3a;--navy2:#142f50;--gold:#d4af37;--bg:#f3f6fa;--white:#fff;--text:#243449;--muted:#718096;--line:#e4eaf1;--green:#16845b;--red:#c84b55;--amber:#b17b16;--shadow:0 12px 30px rgba(15,35,60,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{background:var(--navy);color:white;padding:25px 17px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;gap:12px;align-items:center;padding:3px 8px}.brand-mark{width:39px;height:39px;border-radius:11px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:19px}.brand strong{font:800 16px Manrope}.brand small{display:block;color:#aebdd0;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}.nav-label{font-size:10px;color:#8ea1b8;letter-spacing:1.5px;padding:0 11px;text-transform:uppercase}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#d3dce7;text-align:left;padding:12px;border-radius:8px;font-size:13px}.nav button.active,.nav button:hover{background:#1b3b60;color:white}.nav button span{display:inline-block;width:25px;color:var(--gold)}.side-note{margin-top:auto;background:#142f50;border:1px solid #294664;padding:14px;border-radius:10px;font-size:11px;color:#c5d1df;line-height:1.6}.side-note b{color:#f0d77f}.main{min-width:0}.topbar{height:74px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:5}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--navy)}.top-actions{display:flex;align-items:center;gap:10px}.pill{font-size:11px;padding:7px 10px;border-radius:30px;background:#edf6f1;color:var(--green);font-weight:700}.avatar{width:34px;height:34px;border-radius:50%;background:#e8edf4;color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:12px}.content{padding:30px 34px;max-width:1500px;margin:auto}.page{display:none}.page.active{display:block}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:25px}.eyebrow{color:#a27e16;font-size:10px;letter-spacing:1.7px;font-weight:800;text-transform:uppercase}.page-head h1{font:800 clamp(25px,3vw,32px) Manrope;color:var(--navy);margin:7px 0}.page-head p{color:var(--muted);margin:0;font-size:13px}.btn{border:0;border-radius:7px;padding:10px 14px;font-weight:700;font-size:12px;display:inline-flex;align-items:center;gap:8px}.btn-gold{background:var(--gold);color:var(--navy)}.btn-dark{background:var(--navy);color:white}.btn-light{background:#edf1f6;color:var(--navy)}.btn-outline{background:white;border:1px solid var(--line);color:var(--navy)}.grid{display:grid;gap:17px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:19px;box-shadow:var(--shadow);min-width:0}.kpi-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;font-weight:600}.kpi-icon{width:30px;height:30px;border-radius:8px;background:#f7f2df;color:#9a761b;display:grid;place-items:center}.kpi-value{font:800 26px Manrope;color:var(--navy);margin:13px 0 4px}.kpi-foot{font-size:10px;color:var(--muted)}.positive{color:var(--green);font-weight:700}.negative{color:var(--red);font-weight:700}.dashboard-grid{grid-template-columns:1.55fr 1fr}.card-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.card-title h3{font:700 14px Manrope;color:var(--navy);margin:0}.card-title small{font-size:10px;color:var(--muted)}.chart-wrap{height:250px;position:relative}.insight{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.insight:last-child{border:0}.insight-icon{width:29px;height:29px;border-radius:8px;background:#fff4df;color:#a77a13;display:grid;place-items:center;flex-shrink:0}.insight b{font-size:12px;color:var(--navy)}.insight p{font-size:11px;color:var(--muted);margin:4px 0 0;line-height:1.5}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:11px}th{text-align:left;color:var(--muted);font-weight:700;background:#f8fafc}th,td{padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}.status{font-size:10px;font-weight:700;padding:5px 8px;border-radius:20px}.status.high{background:#fff0f0;color:var(--red)}.status.medium{background:#fff6e5;color:var(--amber)}.status.low{background:#eaf6ef;color:var(--green)}.two-col{grid-template-columns:1fr 1fr}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px}.field label{font-size:11px;font-weight:700;color:var(--navy)}.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:7px;padding:10px;background:white;color:var(--text);font-size:12px;min-width:0}.field textarea{min-height:110px;resize:vertical}.field.full{grid-column:1/-1}.muted{color:var(--muted);font-size:11px;line-height:1.6}.chat-shell{display:grid;grid-template-columns:1fr 290px;gap:17px}.chat-card{display:flex;flex-direction:column;min-height:570px}.chat-log{flex:1;display:flex;flex-direction:column;gap:13px;padding:5px 0 18px}.bubble{max-width:85%;padding:12px 14px;border-radius:11px;font-size:12px;line-height:1.6;white-space:pre-wrap}.bubble.ai{background:#f1f5f9;color:var(--text);align-self:flex-start}.bubble.user{background:var(--navy);color:white;align-self:flex-end}.chat-input{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:14px}.chat-input input{flex:1;border:1px solid var(--line);border-radius:7px;padding:12px;font-size:12px}.quick-prompts{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}.quick-prompts button{background:#f5f7fa;border:1px solid var(--line);border-radius:20px;padding:7px 10px;font-size:10px;color:var(--navy)}.integration{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}.integration:last-child{border:0}.integration .symbol{width:38px;height:38px;border-radius:9px;background:#eef2f7;display:grid;place-items:center;font-weight:900;color:var(--navy)}.integration b{font-size:12px;color:var(--navy)}.integration p{margin:4px 0 0;color:var(--muted);font-size:10px;line-height:1.5}.integration .state{margin-left:auto;font-size:10px;color:var(--amber);font-weight:700}.toast{position:fixed;bottom:22px;right:22px;background:var(--navy);color:white;padding:12px 16px;border-radius:8px;font-size:12px;box-shadow:var(--shadow);display:none;z-index:20}.upload-zone{border:1.5px dashed #cbd5e1;background:#fafbfd;border-radius:10px;padding:28px;text-align:center}.upload-zone input{max-width:100%;font-size:11px}.footer-note{margin-top:20px;text-align:center;color:#9aa6b5;font-size:10px}.mobile-menu{display:none}
-@media(max-width:1050px){.app{grid-template-columns:210px 1fr}.kpis{grid-template-columns:repeat(2,1fr)}.dashboard-grid,.chat-shell{grid-template-columns:1fr}}
-@media(max-width:720px){.app{display:block}.sidebar{display:none}.topbar{padding:0 16px}.content{padding:22px 16px}.kpis{grid-template-columns:1fr 1fr}.two-col{grid-template-columns:1fr}.page-head{flex-direction:column}.mobile-menu{display:inline-flex}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+:root {
+  --navy:#0b1f3a;
+  --navy2:#132e50;
+  --gold:#d4af37;
+  --white:#fff;
+  --light:#f4f6f9;
+  --text:#263447;
+  --muted:#68778b;
+  --border:#e5eaf0;
+  --shadow:0 12px 35px rgba(11,31,58,.08);
+}
+
+* {margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+
+body {
+  font-family:'DM Sans',sans-serif;
+  color:var(--text);
+  background:var(--white);
+  line-height:1.7;
+}
+
+h1,h2,h3,h4 {font-family:'Manrope',sans-serif;line-height:1.25;}
+a {text-decoration:none;color:inherit;}
+.container {width:min(1120px,90%);margin:auto;}
+section {padding:90px 0;scroll-margin-top:75px;}
+
+.section-heading {text-align:center;margin-bottom:48px;}
+.section-heading span {
+  color:#a27e16;text-transform:uppercase;
+  letter-spacing:2px;font-size:12px;font-weight:700;
+}
+.section-heading h2 {
+  color:var(--navy);font-size:clamp(28px,4vw,38px);margin:10px 0;
+}
+.section-heading p {color:var(--muted);max-width:650px;margin:auto;}
+
+.btn {
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:9px;padding:13px 22px;border-radius:7px;
+  font-weight:700;transition:.25s;border:1px solid transparent;
+}
+.btn-gold {background:var(--gold);color:var(--navy);}
+.btn-gold:hover {background:#e5c65b;transform:translateY(-2px);}
+.btn-outline {border-color:rgba(255,255,255,.6);color:white;}
+.btn-outline:hover {background:white;color:var(--navy);}
+
+nav {
+  position:sticky;top:0;z-index:1000;background:white;
+  box-shadow:0 2px 15px rgba(0,0,0,.05);
+}
+.nav-inner {height:72px;display:flex;align-items:center;justify-content:space-between;}
+.logo {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font:800 20px 'Manrope';
+  color:var(--navy);
+}
+.logo span {color:var(--gold);}
+.logo-photo {
+  width:42px;
+  height:42px;
+  flex:0 0 42px;
+  display:block;
+  border-radius:50%;
+  object-fit:cover;
+  object-position:center 22%;
+  border:2px solid var(--gold);
+  background:#e9edf2;
+}
+.nav-links {display:flex;gap:23px;align-items:center;}
+.nav-links a {font-size:13px;font-weight:600;color:var(--navy);}
+.nav-links a:hover {color:#b18a1d;}
+.menu-btn {display:none;background:none;border:0;font-size:23px;color:var(--navy);}
+.language-switch {display:flex;gap:5px;align-items:center;margin-left:4px;}
+.language-switch button {border:1px solid var(--border);background:white;color:var(--navy);padding:6px 9px;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer;}
+.language-switch button.active {background:var(--navy);border-color:var(--navy);color:white;}
+
+.hero {
+  background:linear-gradient(120deg,#091b32,#153657);
+  color:white;padding:95px 0;position:relative;overflow:hidden;
+}
+.hero:before {
+  content:"";position:absolute;width:450px;height:450px;
+  border:1px solid rgba(212,175,55,.18);border-radius:50%;
+  right:-120px;top:-170px;
+}
+.hero-grid {
+  display:grid;grid-template-columns:1.5fr .8fr;
+  gap:55px;align-items:center;position:relative;
+}
+.hero-label {
+  color:var(--gold);font-size:13px;letter-spacing:2px;
+  text-transform:uppercase;font-weight:700;
+}
+.hero h1 {font-size:clamp(40px,6vw,65px);margin:16px 0;}
+.hero h1 span {color:var(--gold);}
+.hero h3 {font-size:20px;color:#d8e1ec;font-weight:500;}
+.hero p {color:#c3d0df;max-width:650px;margin:20px 0 28px;}
+.hero-actions {display:flex;gap:13px;flex-wrap:wrap;}
+.hero-meta {display:flex;gap:25px;flex-wrap:wrap;margin-top:35px;color:#d4dce6;font-size:13px;}
+.hero-meta i {color:var(--gold);margin-right:7px;}
+
+.profile-frame {
+  width:min(310px,100%);aspect-ratio:1;margin:auto;
+  border:5px solid var(--gold);border-radius:50%;
+  overflow:hidden;background:#e9edf2;
+  box-shadow:0 0 0 12px rgba(212,175,55,.12);
+}
+.profile-frame img {
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:center 22%;
+}
+.profile-note {text-align:center;color:#d4dce6;font-size:13px;margin-top:24px;}
+
+.about-grid {display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center;}
+.about-card {background:var(--light);padding:30px;border-radius:14px;border-left:4px solid var(--gold);}
+.about-card h3 {color:var(--navy);margin-bottom:12px;}
+.about-card p {color:var(--muted);}
+.about-facts {display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;}
+.fact {background:white;padding:18px;border:1px solid var(--border);border-radius:9px;}
+.fact strong {display:block;color:var(--navy);font-size:15px;}
+.fact small {color:var(--muted);}
+
+.timeline {max-width:850px;margin:auto;position:relative;}
+.timeline:before {
+  content:"";position:absolute;left:9px;top:8px;bottom:8px;
+  width:2px;background:#e6d59e;
+}
+.timeline-item {position:relative;padding:0 0 34px 42px;}
+.timeline-item:before {
+  content:"";position:absolute;left:2px;top:6px;
+  width:16px;height:16px;background:var(--gold);
+  border:3px solid white;box-shadow:0 0 0 2px var(--gold);border-radius:50%;
+}
+.timeline-card {
+  background:white;border:1px solid var(--border);
+  border-radius:12px;padding:24px;box-shadow:var(--shadow);
+}
+.timeline-card h3 {color:var(--navy);font-size:19px;}
+.timeline-card .date {color:#a27e16;font-weight:700;font-size:13px;margin:6px 0;}
+.timeline-card .location {color:var(--muted);font-size:13px;}
+.timeline-card ul {padding-left:20px;margin-top:12px;color:var(--muted);}
+.timeline-card li {margin:5px 0;}
+
+.skills-grid,.services-grid,.projects-grid {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.skill-card,.service-card,.project-card {
+  background:white;border:1px solid var(--border);
+  padding:25px;border-radius:12px;transition:.25s;
+}
+.skill-card:hover,.service-card:hover,.project-card:hover {
+  transform:translateY(-5px);box-shadow:var(--shadow);
+  border-color:#d8c27e;
+}
+.skill-card h3,.service-card h3,.project-card h3 {
+  color:var(--navy);font-size:17px;margin-bottom:15px;
+}
+.skill-card i,.service-icon {color:#b28a20;font-size:23px;margin-bottom:15px;}
+.tags {display:flex;flex-wrap:wrap;gap:8px;}
+.tag {
+  background:#eef2f7;color:var(--navy);font-size:12px;
+  padding:6px 10px;border-radius:5px;font-weight:600;
+}
+.service-card p,.project-card p {color:var(--muted);font-size:14px;}
+.service-card {text-align:center;}
+.service-icon {font-size:28px;}
+
+.projects-grid {grid-template-columns:repeat(2,1fr);}
+.project-card {position:relative;overflow:hidden;}
+.project-number {color:#b18a1d;font-weight:800;font-size:13px;letter-spacing:2px;}
+.project-card h3 {margin:12px 0;}
+.project-card .tags {margin-top:18px;}
+
+.languages {display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:650px;margin:auto;}
+.language-card {padding:24px;border-radius:12px;background:var(--light);text-align:center;}
+.language-card h3 {color:var(--navy);margin-bottom:5px;}
+.language-card p {color:var(--muted);}
+
+.interests {
+  background:var(--navy);color:white;text-align:center;
+}
+.interests h2 {font-size:30px;margin-bottom:14px;}
+.interests p {color:#d0d9e4;}
+.interest-tags {display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:25px;}
+.interest-tags span {border:1px solid rgba(212,175,55,.6);padding:9px 18px;border-radius:30px;color:#f1d77e;}
+
+.contact-grid {display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;}
+.contact-info {background:var(--navy);color:white;padding:30px;border-radius:14px;}
+.contact-info h3 {margin-bottom:20px;}
+.contact-item {display:flex;gap:14px;margin:22px 0;align-items:flex-start;}
+.contact-item i {color:var(--gold);margin-top:5px;}
+.contact-item small {display:block;color:#c2cedc;}
+.contact-form {padding:28px;border:1px solid var(--border);border-radius:14px;}
+.contact-form h3 {color:var(--navy);margin-bottom:20px;}
+.form-row {display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.contact-form label {font-size:13px;font-weight:700;color:var(--navy);}
+.contact-form input,.contact-form textarea {
+  width:100%;padding:12px;border:1px solid var(--border);
+  border-radius:7px;margin:6px 0 16px;font:inherit;font-size:14px;
+}
+.contact-form textarea {height:130px;resize:vertical;}
+.contact-form input:focus,.contact-form textarea:focus {
+  outline:2px solid #e7d18b;border-color:var(--gold);
+}
+.contact-form button {cursor:pointer;}
+.contact-form .hint {font-size:12px;color:var(--muted);margin-top:12px;}
+
+footer {background:#07172a;color:#c1ccd9;padding:28px 0;text-align:center;font-size:13px;}
+footer strong {color:var(--gold);}
+footer a {color:white;}
+.socials {display:flex;justify-content:center;gap:20px;margin:15px 0;}
+.socials a {font-size:20px;color:var(--gold);}
+
+@media(max-width:850px) {
+  .nav-links {display:none;position:absolute;top:72px;left:0;width:100%;background:white;padding:20px;flex-direction:column;align-items:flex-start;box-shadow:var(--shadow);}
+  .nav-links.open {display:flex;}
+  .menu-btn {display:block;}
+  .hero-grid,.about-grid,.contact-grid {grid-template-columns:1fr;}
+  .hero-content {text-align:center;}
+  .hero p {margin-left:auto;margin-right:auto;}
+  .hero-actions,.hero-meta {justify-content:center;}
+  .profile-frame {width:240px;}
+  .skills-grid,.services-grid {grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:550px) {
+  section {padding:65px 0;}
+  .skills-grid,.services-grid,.projects-grid,.languages,.form-row {grid-template-columns:1fr;}
+  .hero {padding:70px 0;}
+  .hero h1 {font-size:40px;}
+  .about-facts {grid-template-columns:1fr 1fr;}
+}
 </style>
 </head>
+
 <body>
-<div class="app">
-<aside class="sidebar">
-  <div class="brand"><div class="brand-mark">B</div><div><strong>BusinessOps AI</strong><small>CONTROLLING COPILOT</small></div></div>
-  <div class="nav-label">Workspace</div>
-  <nav class="nav">
-    <button class="active" data-page="overview"><span>▦</span>Overview</button>
-    <button data-page="performance"><span>◫</span>KPI Performance</button>
-    <button data-page="copilot"><span>✧</span>AI Copilot</button>
-    <button data-page="automation"><span>↗</span>Automation Centre</button>
-    <button data-page="data"><span>⇧</span>Data & Integrations</button>
-  </nav>
-  <div class="side-note"><b>Portfolio demonstration</b><br>This workspace uses illustrative sample data. Connect approved business systems before operational use.</div>
-</aside>
-<main class="main">
-  <header class="topbar">
-    <div class="crumb"><span class="mobile-menu">☰ &nbsp;</span>Workspace / <b id="crumbName">Overview</b></div>
-    <div class="top-actions"><span class="pill">● Demo environment</span><div class="avatar">SM</div></div>
-  </header>
-  <div class="content">
-    <section class="page active" id="page-overview">
-      <div class="page-head"><div><div class="eyebrow">BUSINESS PERFORMANCE INTELLIGENCE</div><h1>Good morning, Shreedas</h1><p>Your controlling and operations snapshot for the current reporting period.</p></div><button class="btn btn-gold" onclick="showPage('copilot')">✧ Ask AI Copilot</button></div>
-      <div class="grid kpis">
-        <div class="card"><div class="kpi-top">Revenue <span class="kpi-icon">€</span></div><div class="kpi-value">€2.48M</div><div class="kpi-foot"><span class="positive">↑ 4.8%</span> vs. previous period</div></div>
-        <div class="card"><div class="kpi-top">Operating costs <span class="kpi-icon">↘</span></div><div class="kpi-value">€1.72M</div><div class="kpi-foot"><span class="negative">↑ 7.2%</span> vs. previous period</div></div>
-        <div class="card"><div class="kpi-top">Gross margin <span class="kpi-icon">%</span></div><div class="kpi-value">30.6%</div><div class="kpi-foot"><span class="negative">↓ 1.1 pp</span> vs. previous period</div></div>
-        <div class="card"><div class="kpi-top">Open actions <span class="kpi-icon">✓</span></div><div class="kpi-value">12</div><div class="kpi-foot"><span class="positive">4 due this week</span> across 3 teams</div></div>
-      </div>
-      <div class="grid dashboard-grid">
-        <div class="card"><div class="card-title"><h3>Revenue vs. Operating Costs</h3><small>Illustrative · EUR</small></div><div class="chart-wrap"><canvas id="trendChart"></canvas></div></div>
-        <div class="card"><div class="card-title"><h3>AI-generated management signals</h3><small>Demo insights</small></div>
-          <div class="insight"><div class="insight-icon">!</div><div><b>Cost growth is outpacing revenue</b><p>Operating costs increased 7.2% while revenue grew 4.8%. Review the largest cost centres and volume drivers.</p></div></div>
-          <div class="insight"><div class="insight-icon">↘</div><div><b>Gross margin pressure</b><p>Margin declined by 1.1 percentage points. Validate material, freight and product-mix effects before concluding root cause.</p></div></div>
-          <div class="insight"><div class="insight-icon">✓</div><div><b>Action follow-up required</b><p>Four corrective actions are due this week. Confirm owners and due dates in the action tracker.</p></div></div>
-        </div>
-      </div>
-      <div class="card" style="margin-top:17px"><div class="card-title"><h3>Priority variance watchlist</h3><button class="btn btn-light" onclick="showPage('performance')">View all KPIs →</button></div><div class="table-wrap"><table><thead><tr><th>Cost centre</th><th>Actual</th><th>Budget</th><th>Variance</th><th>Signal</th></tr></thead><tbody><tr><td>Production</td><td>€640,000</td><td>€600,000</td><td class="negative">+6.7%</td><td><span class="status high">Investigate</span></td></tr><tr><td>Logistics</td><td>€218,000</td><td>€205,000</td><td class="negative">+6.3%</td><td><span class="status medium">Review</span></td></tr><tr><td>Administration</td><td>€112,000</td><td>€118,000</td><td class="positive">−5.1%</td><td><span class="status low">Favourable</span></td></tr></tbody></table></div></div>
-      <div class="footer-note">Illustrative sample data for portfolio demonstration · Not actual company results</div>
-    </section>
 
-    <section class="page" id="page-performance">
-      <div class="page-head"><div><div class="eyebrow">CONTROLLING & ANALYSIS</div><h1>KPI Performance</h1><p>Review actuals, budgets, variances and operational indicators.</p></div><button class="btn btn-outline" onclick="downloadCSV()">↓ Export sample data</button></div>
-      <div class="grid two-col">
-        <div class="card"><div class="card-title"><h3>Financial KPI summary</h3><small>Current period</small></div><div class="table-wrap"><table><thead><tr><th>KPI</th><th>Actual</th><th>Plan</th><th>Variance</th></tr></thead><tbody id="kpiRows"></tbody></table></div></div>
-        <div class="card"><div class="card-title"><h3>Variance distribution</h3><small>Absolute %</small></div><div class="chart-wrap"><canvas id="varianceChart"></canvas></div></div>
-      </div>
-      <div class="card" style="margin-top:17px"><div class="card-title"><h3>Cost centre analysis</h3><small>Sample values · EUR</small></div><div class="table-wrap"><table><thead><tr><th>Cost centre</th><th>Owner</th><th>Actual (€)</th><th>Budget (€)</th><th>Variance (€)</th><th>Variance %</th><th>Priority</th></tr></thead><tbody id="costRows"></tbody></table></div></div>
-      <p class="muted">Variance convention: positive cost variance means actual costs exceed budget and is therefore unfavourable. Always confirm KPI definitions and sign conventions with Finance.</p>
-    </section>
-
-    <section class="page" id="page-copilot">
-      <div class="page-head"><div><div class="eyebrow">GENERATIVE AI FOR FINANCE & OPERATIONS</div><h1>AI Business Copilot</h1><p>Ask questions about performance, variances, reporting and operational improvements.</p></div><span class="pill">AI endpoint optional</span></div>
-      <div class="chat-shell">
-        <div class="card chat-card">
-          <div class="quick-prompts">
-            <button onclick="askQuick('Summarise the main performance risks in this dashboard.')">Summarise performance risks</button>
-            <button onclick="askQuick('Explain the cost variances and suggest what to investigate.')">Explain cost variances</button>
-            <button onclick="askQuick('Draft a concise management commentary for this period.')">Draft management commentary</button>
-            <button onclick="askQuick('Suggest corrective actions for the production cost overrun.')">Suggest corrective actions</button>
-          </div>
-          <div class="chat-log" id="chatLog"><div class="bubble ai">Hello Shreedas. I’m your BusinessOps Copilot. I can help interpret controlling KPIs, draft management commentary and structure follow-up actions. Ask a question or try one of the prompts above.\n\nDemo mode is active until an AI API key is configured on the server.</div></div>
-          <form class="chat-input" id="chatForm"><input id="chatInput" placeholder="Ask about costs, KPIs, variances or operations…" autocomplete="off"><button class="btn btn-dark">Send ↑</button></form>
-        </div>
-        <div class="card"><div class="card-title"><h3>Copilot context</h3><small>Current demo dataset</small></div><div class="insight"><div><b>Period</b><p>Current illustrative month</p></div></div><div class="insight"><div><b>Revenue</b><p>€2.48M · +4.8%</p></div></div><div class="insight"><div><b>Operating costs</b><p>€1.72M · +7.2%</p></div></div><div class="insight"><div><b>Gross margin</b><p>30.6% · −1.1 pp</p></div></div><p class="muted">AI responses are decision support, not financial approval. Validate source data and recommendations with accountable stakeholders.</p></div>
-      </div>
-    </section>
-
-    <section class="page" id="page-automation">
-      <div class="page-head"><div><div class="eyebrow">MICROSOFT POWER AUTOMATE</div><h1>Automation Centre</h1><p>Connect workflow triggers for alerts, approvals and recurring reporting.</p></div><span class="pill">Webhook-ready</span></div>
-      <div class="grid two-col">
-        <div class="card"><div class="card-title"><h3>Trigger a workflow</h3><small>Power Automate</small></div>
-          <form id="automationForm" class="form-grid">
-            <div class="field"><label>Workflow</label><select id="flowType"><option value="variance_alert">Cost variance alert</option><option value="management_report">Management report request</option><option value="action_approval">Corrective action approval</option><option value="data_quality">Data quality exception</option></select></div>
-            <div class="field"><label>Priority</label><select id="flowPriority"><option>High</option><option selected>Medium</option><option>Low</option></select></div>
-            <div class="field"><label>Department</label><select id="flowDept"><option>Finance</option><option>Production</option><option>Procurement</option><option>Logistics</option><option>Engineering</option></select></div>
-            <div class="field"><label>Reference</label><input id="flowRef" value="CC-PROD-001"></div>
-            <div class="field full"><label>Business context</label><textarea id="flowMessage">Production costs are 6.7% above budget. Please review the variance, confirm the root cause and assign a corrective action owner.</textarea></div>
-            <div class="field full"><button class="btn btn-gold">Send workflow request →</button><p class="muted">Requires a Power Automate HTTP-trigger flow URL configured in the server environment. Without it, the request is logged in demo mode.</p></div>
-          </form>
-        </div>
-        <div class="card"><div class="card-title"><h3>Workflow catalogue</h3><small>Suggested implementation</small></div>
-          <div class="integration"><div class="symbol">!</div><div><b>Variance alert</b><p>Trigger when actual vs. budget exceeds a configurable threshold. Notify owner in Teams or email.</p></div><span class="state">Ready to connect</span></div>
-          <div class="integration"><div class="symbol">✓</div><div><b>Corrective action approval</b><p>Route action owner, due date and expected savings for manager approval.</p></div><span class="state">Ready to connect</span></div>
-          <div class="integration"><div class="symbol">▤</div><div><b>Monthly management pack</b><p>Schedule KPI summary, generate commentary and distribute approved report.</p></div><span class="state">Ready to connect</span></div>
-          <div class="integration"><div class="symbol">⇧</div><div><b>Data quality exception</b><p>Notify data owner when mandatory fields or validation checks fail.</p></div><span class="state">Ready to connect</span></div>
-        </div>
-      </div>
-      <div class="card" style="margin-top:17px"><div class="card-title"><h3>Recent workflow activity</h3><button class="btn btn-light" onclick="clearActivity()">Clear log</button></div><div class="table-wrap"><table><thead><tr><th>Time</th><th>Workflow</th><th>Reference</th><th>Priority</th><th>Status</th></tr></thead><tbody id="activityRows"><tr><td colspan="5" class="muted">No workflow requests submitted in this session.</td></tr></tbody></table></div></div>
-    </section>
-
-    <section class="page" id="page-data">
-      <div class="page-head"><div><div class="eyebrow">DATA FOUNDATION & CONNECTIVITY</div><h1>Data & Integrations</h1><p>Prepare source data and connect the application to approved business systems.</p></div></div>
-      <div class="grid two-col">
-        <div class="card"><div class="card-title"><h3>Upload a CSV dataset</h3><small>Browser preview</small></div>
-          <div class="upload-zone"><div style="font-size:28px">⇧</div><b style="font-size:13px;color:var(--navy)">Import controlling data</b><p class="muted">Select a CSV file with columns such as cost_centre, actual, budget, owner.</p><input type="file" id="csvFile" accept=".csv,text/csv"></div>
-          <div id="uploadPreview" class="muted" style="margin-top:14px">No file selected. Sample data remains active.</div>
-        </div>
-        <div class="card"><div class="card-title"><h3>Integration architecture</h3><small>Target design</small></div>
-          <div class="integration"><div class="symbol">SAP</div><div><b>SAP ERP / S/4HANA</b><p>Source financial actuals, cost centres, purchase orders and project data through approved exports or APIs.</p></div><span class="state">Planned</span></div>
-          <div class="integration"><div class="symbol">SQL</div><div><b>SQL data layer</b><p>Validated, governed data model for reporting and KPI calculations.</p></div><span class="state">Planned</span></div>
-          <div class="integration"><div class="symbol">AI</div><div><b>OpenAI API</b><p>Server-side generative AI for grounded KPI explanations and management commentary.</p></div><span class="state">Configure key</span></div>
-          <div class="integration"><div class="symbol">PA</div><div><b>Power Automate</b><p>HTTP-triggered flows for notifications, approvals and scheduled workflow orchestration.</p></div><span class="state">Configure URL</span></div>
-        </div>
-      </div>
-      <div class="card" style="margin-top:17px"><div class="card-title"><h3>Expected CSV structure</h3><button class="btn btn-outline" onclick="downloadCSV()">Download sample CSV</button></div><code style="font-size:11px;color:var(--navy)">cost_centre,owner,actual,budget,period</code><p class="muted">Example: Production,Operations,640000,600000,2026-11. Do not upload confidential or personal data to this public portfolio demo.</p></div>
-    </section>
-    <div class="footer-note">BusinessOps AI Copilot · Portfolio prototype · Sample data only · Built to demonstrate controlling, BI, AI and workflow automation</div>
+<nav>
+  <div class="container nav-inner">
+    <a class="logo" href="#home" aria-label="Shreedas Maral home">
+      <img class="logo-photo" src="assets/RAJA0005c%20copygg.jpg" alt="Shreedas Maral">
+      <span>Shreedas Maral</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="language-switch" aria-label="Choose language">
+      <button type="button" id="langEN" class="active" aria-pressed="true">EN</button>
+      <button type="button" id="langDE" aria-pressed="false">DE</button>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">
+      <i class="fa-solid fa-bars"></i>
+    </button>
   </div>
-</main>
-</div>
-<div class="toast" id="toast"></div>
+</nav>
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <div class="hero-label">WELCOME TO MY PROFESSIONAL PORTFOLIO</div>
+      <h1>Hi, I'm <span>Shreedas Maral</span></h1>
+      <h3>Junior Controller | Business Intelligence | Data Analytics</h3>
+      <p>
+        I am a Business Analyst and Operations professional with
+        experience in financial and operational controlling, KPI reporting,
+        Power BI dashboards, cost analysis and process optimization.
+        I turn complex business data into meaningful insights that support
+        informed decisions.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="Lebenslauf_Shreedas_Maral.pdf" download>
+          <i class="fa-solid fa-download"></i> Download CV
+        </a>
+        <a class="btn btn-outline" href="#contact">
+          <i class="fa-regular fa-envelope"></i> Contact Me
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span><i class="fa-solid fa-location-dot"></i>Nürnberg, Germany</span>
+        <span><i class="fa-solid fa-briefcase"></i>Open to Full-time Opportunities</span>
+        <span><i class="fa-solid fa-plane"></i>Willing to Relocate</span>
+      </div>
+    </div>
+    <div>
+      <div class="profile-frame">
+        <img src="assets/RAJA0005c%20copygg.jpg" alt="Professional portrait of Shreedas Maral"
+             onerror="this.style.display='none';this.parentElement.innerHTML='<div style=\'height:100%;display:grid;place-items:center;color:#0b1f3a;font-size:70px;font-weight:800\'>SM</div>';">
+      </div>
+      <p class="profile-note">Financial Controlling • Business Analytics • Operational Excellence</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-heading">
+      <span>Get to know me</span>
+      <h2>About Me</h2>
+      <p>Combining analytical thinking, technical knowledge and business understanding.</p>
+    </div>
+    <div class="about-grid">
+      <div>
+        <h3 style="color:var(--navy);font-size:25px;margin-bottom:15px;">
+          Turning Data Into Business Insights
+        </h3>
+        <p style="color:var(--muted);">
+          I am a Junior Controller with a background in business analytics,
+          production engineering and operational excellence. My professional
+          experience includes KPI and performance analysis, cost controlling,
+          reporting automation, forecasting support and cross-functional
+          collaboration.
+        </p>
+        <br>
+        <p style="color:var(--muted);">
+          I enjoy working with data, identifying opportunities for improvement
+          and translating complex information into transparent reports that
+          support business decisions. I am currently seeking a full-time
+          opportunity where I can contribute my analytical and technical skills.
+        </p>
+      </div>
+      <div class="about-card">
+        <h3>My Professional Focus</h3>
+        <p>Financial controlling, business intelligence, reporting,
+        data integration and continuous process improvement.</p>
+        <div class="about-facts">
+          <div class="fact"><strong>Finance</strong><small>Controlling & Analysis</small></div>
+          <div class="fact"><strong>Analytics</strong><small>BI & Reporting</small></div>
+          <div class="fact"><strong>Technology</strong><small>Power BI & SAP</small></div>
+          <div class="fact"><strong>Operations</strong><small>Process Excellence</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="background:var(--light);">
+  <div class="container">
+    <div class="section-heading">
+      <span>Academic journey</span>
+      <h2>Education</h2>
+      <p>My educational foundation in operational excellence, engineering and business analytics.</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-card">
+          <h3>MBA – Operational Excellence</h3>
+          <div class="date">October 2022 – October 2025</div>
+          <div class="location">Hochschule Hof University of Applied Sciences, Germany</div>
+          <ul>
+            <li>Strategic & Financial Management</li>
+            <li>Business Analytics</li>
+            <li>Supply Chain Management</li>
+            <li>Project Management & Process Improvement</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-card">
+          <h3>Bachelor in Production Engineering</h3>
+          <div class="date">August 2017 – October 2020</div>
+          <div class="location">Mumbai University, India</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-card">
+          <h3>Diploma in Mechanical Engineering</h3>
+          <div class="date">August 2012 – August 2017</div>
+          <div class="location">Mumbai University, India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-heading">
+      <span>Career journey</span>
+      <h2>Professional Experience</h2>
+      <p>Practical experience across controlling, business intelligence, project management and operations.</p>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-card">
+          <h3>Data Analyst & Controller</h3>
+          <div class="date">October 2024 – March 2026</div>
+          <div class="location">Glen Dimplex Deutschland GmbH | Kulmbach, Germany</div>
+          <ul>
+            <li>Developed Power BI dashboards for revenue, inventory, production and operational KPIs.</li>
+            <li>Analysed Operating Profit, Gross Profit, Inventory-to-Sales Ratio and Book-to-Bill.</li>
+            <li>Integrated SAP, SQL, Excel and SharePoint data into centralized reporting solutions.</li>
+            <li>Supported forecasting, planning and plan-versus-actual variance analysis.</li>
+            <li>Standardized KPI definitions and reporting processes across international business units.</li>
+            <li>Automated reporting with Power Query, Power BI and Power Automate.</li>
+            <li>Supported ESG reporting covering electricity, fuel and CO₂ metrics.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-card">
+          <h3>PMO Controller</h3>
+          <div class="date">January 2024 – August 2024</div>
+          <div class="location">Continental ADAS GmbH | Lindau, Germany</div>
+          <ul>
+            <li>Developed and maintained Power BI dashboards for project controlling and KPI reporting.</li>
+            <li>Analysed project, production and cost data to evaluate efficiency and performance.</li>
+            <li>Monitored Prototype Costs, Unwanted Costs and Engineering Efficiency.</li>
+            <li>Prepared project status reports and KPI evaluations for management reviews.</li>
+            <li>Standardized reporting structures across Finance, Engineering, HR and Project Management.</li>
+            <li>Supported process improvement and data-driven decision-making.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-card">
+          <h3>Project Manager</h3>
+          <div class="date">April 2020 – September 2022</div>
+          <div class="location">KPCE India | Mumbai, India</div>
+          <ul>
+            <li>Coordinated production and engineering projects from requirements through implementation.</li>
+            <li>Analysed production, project costs and operational data.</li>
+            <li>Created KPI evaluations for production efficiency and equipment utilization.</li>
+            <li>Supported cost breakdowns and project calculations.</li>
+            <li>Coordinated Engineering, Procurement, Production and Quality teams.</li>
+            <li>Supported root-cause analysis, continuous improvement and production planning.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-card">
+          <h3>Internship</h3>
+          <div class="date">November 2019 – March 2020</div>
+          <div class="location">Mumbai, India</div>
+          <ul>
+            <li>Supported KPI reporting, performance tracking and project documentation.</li>
+            <li>Performed data validation and prepared structured reports.</li>
+            <li>Supported technical project and documentation activities.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:var(--light);">
+  <div class="container">
+    <div class="section-heading">
+      <span>What I work with</span>
+      <h2>Skills & Expertise</h2>
+      <p>A combination of financial knowledge, analytical capabilities and technical tools.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <i class="fa-solid fa-chart-line"></i>
+        <h3>Controlling & Business Analysis</h3>
+        <div class="tags">
+          <span class="tag">Financial Controlling</span>
+          <span class="tag">KPI Analysis</span>
+          <span class="tag">Forecasting Support</span>
+          <span class="tag">Variance Analysis</span>
+          <span class="tag">Cost Analysis</span>
+          <span class="tag">Management Reporting</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <i class="fa-solid fa-chart-pie"></i>
+        <h3>Business Intelligence</h3>
+        <div class="tags">
+          <span class="tag">Power BI</span>
+          <span class="tag">DAX</span>
+          <span class="tag">Power Query</span>
+          <span class="tag">Dashboard Development</span>
+          <span class="tag">Data Modelling</span>
+          <span class="tag">Data Validation</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <i class="fa-solid fa-database"></i>
+        <h3>ERP, Databases & Tools</h3>
+        <div class="tags">
+          <span class="tag">SAP S/4HANA</span>
+          <span class="tag">SAP Analytics Cloud</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Microsoft Excel</span>
+          <span class="tag">Power Automate</span>
+          <span class="tag">SharePoint</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <i class="fa-solid fa-gears"></i>
+        <h3>Operations & Improvement</h3>
+        <div class="tags">
+          <span class="tag">Supply Chain Analysis</span>
+          <span class="tag">Inventory Monitoring</span>
+          <span class="tag">Production Analysis</span>
+          <span class="tag">Root Cause Analysis</span>
+          <span class="tag">Process Optimization</span>
+          <span class="tag">Cross-functional Collaboration</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-heading">
+      <span>How I can contribute</span>
+      <h2>Professional Expertise</h2>
+      <p>Areas where I can contribute to business performance and operational efficiency.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-calculator"></i></div>
+        <h3>Financial Controlling</h3>
+        <p>Financial reporting, cost analysis, forecasting support and variance analysis.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-chart-column"></i></div>
+        <h3>Power BI & Reporting</h3>
+        <p>Business dashboards, KPI tracking and interactive data visualization.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-bullseye"></i></div>
+        <h3>KPI Performance Analysis</h3>
+        <p>Monitoring business and operational metrics to support decisions.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-coins"></i></div>
+        <h3>Cost Controlling</h3>
+        <p>Project cost analysis, cost monitoring and optimization support.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-robot"></i></div>
+        <h3>Reporting Automation</h3>
+        <p>Streamlining recurring reporting with Power Query and Power Automate.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-gears"></i></div>
+        <h3>Operational Excellence</h3>
+        <p>Process analysis, root-cause analysis and continuous improvement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+```
+<!-- PROJECTS -->
+<section id="projects" style="background:var(--light);">
+  <div class="container">
+    <div class="section-heading">
+      <span>Selected professional work</span>
+      <h2>Featured Projects & Work Highlights</h2>
+      <p>Examples of analytical and reporting solutions developed through my professional experience.</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- PROJECT 01: EBOM PROCESS OPTIMISATION -->
+      <div class="project-card">
+        <span class="project-number">PROJECT 01</span>
+        <h3>EBOM Efficiency & Process Cost Reduction</h3>
+        <p>
+          Optimised the EBOM creation and validation process through
+          root-cause analysis, SAP ERP data extraction and Power BI
+          dashboards. Focused on reducing process failures,
+          avoiding unnecessary EBOM version creation costs and
+          improving departmental tracking.
+        </p>
+        <div class="tags">
+          <span class="tag">Power BI</span>
+          <span class="tag">SAP ERP</span>
+          <span class="tag">Process Optimisation</span>
+          <span class="tag">Cost Controlling</span>
+          <span class="tag">Fishbone Analysis</span>
+        </div>
+        <a class="btn btn-gold"
+           href="ebom-process-optimisation/">
+          <i class="fa-solid fa-arrow-right"></i>
+          View Project Details
+        </a>
+      </div>
+
+      <!-- PROJECT 02 -->
+      <div class="project-card">
+        <span class="project-number">PROJECT 02</span>
+        <h3>Automated Reporting Solutions</h3>
+        <p>Automation of recurring reporting processes, data validation and reporting workflows.</p>
+        <div class="tags">
+          <span class="tag">Power Query</span>
+          <span class="tag">Power Automate</span>
+          <span class="tag">Excel</span>
+        </div>
+      </div>
+
+      <!-- PROJECT 03 -->
+      <div class="project-card">
+        <span class="project-number">PROJECT 03</span>
+        <h3>SAP & SQL Data Integration</h3>
+        <p>Integration of SAP, SQL, Excel and SharePoint data into centralized reporting solutions.</p>
+        <div class="tags">
+          <span class="tag">SAP</span>
+          <span class="tag">SQL</span>
+          <span class="tag">SharePoint</span>
+        </div>
+      </div>
+
+      <!-- PROJECT 04 -->
+      <div class="project-card">
+        <span class="project-number">PROJECT 04</span>
+        <h3>Project Cost & Performance Analysis</h3>
+        <p>Analysis of project costs, prototype costs, engineering efficiency and operational performance indicators.</p>
+        <div class="tags">
+          <span class="tag">Cost Analysis</span>
+          <span class="tag">Controlling</span>
+          <span class="tag">KPIs</span>
+        </div>
+      </div>
+
+      <!-- PROJECT 05 -->
+      <div class="project-card">
+        <span class="project-number">PROJECT 05</span>
+        <h3>ESG & Sustainability Reporting</h3>
+        <p>Support for ESG analysis and reporting of electricity, fuel consumption and CO₂ metrics.</p>
+        <div class="tags">
+          <span class="tag">ESG</span>
+          <span class="tag">CO₂ Metrics</span>
+          <span class="tag">Reporting</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section id="languages">
+  <div class="container">
+    <div class="section-heading">
+      <span>Communication</span>
+      <h2>Languages</h2>
+    </div>
+    <div class="languages">
+      <div class="language-card">
+        <h3>English</h3>
+        <p>Proficiency: C1</p>
+      </div>
+      <div class="language-card">
+        <h3>German</h3>
+        <p>Proficiency: B1</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAL INTERESTS -->
+<section class="interests">
+  <div class="container">
+    <h2>Beyond Work</h2>
+    <p>I believe discipline, consistency and continuous learning are essential for personal and professional growth.</p>
+    <div class="interest-tags">
+      <span><i class="fa-solid fa-mountain-sun"></i> Trekking</span>
+      <span><i class="fa-solid fa-dumbbell"></i> Exercise & Fitness</span>
+      <span><i class="fa-solid fa-book-open"></i> Continuous Learning</span>
+    </div>
+    <p style="margin-top:30px;font-weight:700;color:var(--gold);font-size:20px;">
+      "Discipline is the key to success."
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-heading">
+      <span>Let's connect</span>
+      <h2>Contact Me</h2>
+      <p>Open to full-time opportunities in Controlling, Finance and Business Intelligence.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Get In Touch</h3>
+        <p style="color:#c2cedc;">Feel free to contact me for professional opportunities and collaboration.</p>
+
+        <div class="contact-item">
+          <i class="fa-solid fa-envelope"></i>
+          <div><small>Email</small><a href="mailto:Shreemaral35@gmail.com">Shreemaral35@gmail.com</a></div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-solid fa-phone"></i>
+          <div><small>Phone</small><a href="tel:015510460680">015510460680</a></div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <div><small>Location</small>Nürnberg, Germany</div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-brands fa-linkedin"></i>
+          <div>
+            <small>LinkedIn</small>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">Find me on LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h3>Send Me a Message</h3>
+        <form action="mailto:Shreemaral35@gmail.com" method="post" enctype="text/plain">
+          <div class="form-row">
+            <div>
+              <label for="name">Your Name</label>
+              <input id="name" name="Name" type="text" placeholder="Enter your name" required>
+            </div>
+            <div>
+              <label for="email">Your Email</label>
+              <input id="email" name="Email" type="email" placeholder="Enter your email" required>
+            </div>
+          </div>
+          <label for="subject">Subject</label>
+          <input id="subject" name="Subject" type="text" placeholder="Enter subject" required>
+          <label for="message">Message</label>
+          <textarea id="message" name="Message" placeholder="Write your message..." required></textarea>
+          <button class="btn btn-gold" type="submit">
+            <i class="fa-regular fa-paper-plane"></i> Send Message
+          </button>
+          <p class="hint">This form opens your default email application. It does not send messages directly from the website.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="logo" style="color:white;justify-content:center;margin-bottom:10px;">
+      <img class="logo-photo" src="assets/RAJA0005c%20copygg.jpg" alt="Shreedas Maral">
+      <span>Shreedas Maral</span>
+    </div>
+    <div class="socials">
+      <a href="mailto:Shreemaral35@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="https://github.com/Shreedas07" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+    </div>
+    <p>© <span id="year"></span> <strong>Shreedas Maral</strong>. All rights reserved.</p>
+    <p>Designed with professionalism, discipline and purpose.</p>
+  </div>
+</footer>
+
 <script>
-const sampleCosts=[
- {centre:'Production',owner:'Operations',actual:640000,budget:600000,period:'2026-11'},
- {centre:'Logistics',owner:'Supply Chain',actual:218000,budget:205000,period:'2026-11'},
- {centre:'Administration',owner:'Finance',actual:112000,budget:118000,period:'2026-11'},
- {centre:'Engineering',owner:'Engineering',actual:305000,budget:290000,period:'2026-11'},
- {centre:'Procurement',owner:'Procurement',actual:176000,budget:180000,period:'2026-11'}
-];
-const financialKpis=[
- {name:'Revenue',actual:'€2.48M',plan:'€2.37M',variance:'+4.8%',good:true},
- {name:'Operating costs',actual:'€1.72M',plan:'€1.60M',variance:'+7.2%',good:false},
- {name:'Gross margin',actual:'30.6%',plan:'31.7%',variance:'−1.1 pp',good:false},
- {name:'Inventory-to-sales',actual:'18.4%',plan:'19.0%',variance:'−0.6 pp',good:true},
- {name:'Book-to-bill',actual:'1.08',plan:'1.05',variance:'+0.03',good:true}
-];
-let activity=[];
-function showToast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',3000)}
-function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+name).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('crumbName').textContent={overview:'Overview',performance:'KPI Performance',copilot:'AI Copilot',automation:'Automation Centre',data:'Data & Integrations'}[name];if(name==='performance')renderTables()}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-function money(n){return '€'+Number(n).toLocaleString('en-US')}
-function renderTables(){
- document.getElementById('kpiRows').innerHTML=financialKpis.map(k=>`<tr><td>${k.name}</td><td>${k.actual}</td><td>${k.plan}</td><td class="${k.good?'positive':'negative'}">${k.variance}</td></tr>`).join('');
- document.getElementById('costRows').innerHTML=sampleCosts.map(x=>{let v=(x.actual-x.budget)/x.budget*100;let level=v>5?'high':v>0?'medium':'low';return `<tr><td>${x.centre}</td><td>${x.owner}</td><td>${money(x.actual)}</td><td>${money(x.budget)}</td><td>${money(x.actual-x.budget)}</td><td class="${v>0?'negative':'positive'}">${v.toFixed(1)}%</td><td><span class="status ${level}">${level==='high'?'Investigate':level==='medium'?'Review':'Favourable'}</span></td></tr>`}).join('');
-}
-renderTables();
-new Chart(document.getElementById('trendChart'),{type:'line',data:{labels:['Jun','Jul','Aug','Sep','Oct','Nov'],datasets:[{label:'Revenue',data:[2.1,2.18,2.25,2.3,2.36,2.48],borderColor:'#d4af37',backgroundColor:'rgba(212,175,55,.12)',fill:true,tension:.35},{label:'Operating costs',data:[1.42,1.46,1.51,1.55,1.60,1.72],borderColor:'#183b60',backgroundColor:'rgba(24,59,96,.05)',fill:true,tension:.35}]},options:{maintainAspectRatio:false,plugins:{legend:{labels:{boxWidth:9,font:{size:10}}}},scales:{y:{ticks:{font:{size:9},callback:v=>'€'+v+'M'},grid:{color:'#eef1f5'}},x:{ticks:{font:{size:9}},grid:{display:false}}}}});
-new Chart(document.getElementById('varianceChart'),{type:'doughnut',data:{labels:['Production','Logistics','Engineering','Administration','Procurement'],datasets:[{data:[6.7,6.3,5.2,-5.1,-2.2],backgroundColor:['#c84b55','#d99a39','#d4af37','#16845b','#78a58f'],borderWidth:0}]},options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:9,font:{size:9}}}}}});
-function downloadCSV(){let rows=[['cost_centre','owner','actual','budget','period'],...sampleCosts.map(x=>[x.centre,x.owner,x.actual,x.budget,x.period])];let csv=rows.map(r=>r.join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='businessops-sample-controlling-data.csv';a.click();URL.revokeObjectURL(a.href)}
-function addBubble(text,who){let d=document.createElement('div');d.className='bubble '+who;d.textContent=text;document.getElementById('chatLog').appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'})}
-function localCopilot(q){
- let s=q.toLowerCase();
- if(s.includes('variance')||s.includes('cost')||s.includes('overrun'))return 'Demo analysis based on the illustrative dataset:\n\n• Production is €40,000 above budget (+6.7%).\n• Logistics is €13,000 above budget (+6.3%).\n• Engineering is €15,000 above budget (+5.2%).\n\nSuggested investigation: compare volume, price/rate, material usage, overtime, freight and one-off effects. Confirm the drivers with cost-centre owners before assigning corrective actions.';
- if(s.includes('commentary')||s.includes('management'))return 'Management commentary (draft):\n\nRevenue is €2.48M, 4.8% above the comparison period. Operating costs increased 7.2%, outpacing revenue growth, while gross margin declined by 1.1 percentage points to 30.6%. The largest adverse cost-centre variances in the sample are Production (+6.7%), Logistics (+6.3%) and Engineering (+5.2%). Management should validate underlying volume, price, mix and efficiency drivers and agree time-bound actions with accountable owners.\n\nThis is a draft based on sample data; validate all figures and context before distribution.';
- return 'Based on the illustrative dashboard, the main signal is that operating cost growth (+7.2%) exceeds revenue growth (+4.8%), accompanied by a 1.1 percentage-point decline in gross margin. Prioritise a driver-based review of Production, Logistics and Engineering. Separate price, volume, mix and efficiency effects, assign owners, and monitor corrective actions in the next reporting cycle. This is a demo response, not a conclusion about real company performance.';
-}
-async function askCopilot(q){
- if(!q.trim())return;addBubble(q,'user');document.getElementById('chatInput').value='';
- let waiting=document.createElement('div');waiting.className='bubble ai';waiting.textContent='Analysing the question…';document.getElementById('chatLog').appendChild(waiting);
- try{let r=await fetch('/api/copilot',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,context:{revenue:'€2.48M (+4.8%)',operatingCosts:'€1.72M (+7.2%)',grossMargin:'30.6% (-1.1 pp)',costCentres:sampleCosts}})});if(!r.ok)throw new Error('AI endpoint not configured');let d=await r.json();waiting.textContent=d.answer||'No response returned.'}
- catch(e){waiting.textContent=localCopilot(q)+'\n\n[Local demo mode — configure OPENAI_API_KEY and run the included server to enable live AI.]'}
-}
-function askQuick(q){askCopilot(q)}
-document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();askCopilot(document.getElementById('chatInput').value)});
-document.getElementById('automationForm').addEventListener('submit',async e=>{
- e.preventDefault();let payload={workflow:document.getElementById('flowType').value,priority:document.getElementById('flowPriority').value,department:document.getElementById('flowDept').value,reference:document.getElementById('flowRef').value,message:document.getElementById('flowMessage').value,createdAt:new Date().toISOString()};
- let status='Logged in demo mode';
- try{let r=await fetch('/api/automation',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(r.ok){let d=await r.json();status=d.status||'Sent to Power Automate'}else throw new Error()}
- catch(_){status='Demo log only — configure POWER_AUTOMATE_WEBHOOK_URL'}
- activity.unshift({time:new Date().toLocaleString(),...payload,status});renderActivity();showToast(status);
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', String(isOpen));
+  menuBtn.innerHTML = isOpen
+    ? '<i class="fa-solid fa-xmark"></i>'
+    : '<i class="fa-solid fa-bars"></i>';
 });
-function renderActivity(){document.getElementById('activityRows').innerHTML=activity.length?activity.map(a=>`<tr><td>${a.time}</td><td>${a.workflow}</td><td>${a.reference}</td><td>${a.priority}</td><td><span class="status ${a.status.includes('Demo')||a.status.includes('configure')?'medium':'low'}">${a.status}</span></td></tr>`).join(''):'<tr><td colspan="5" class="muted">No workflow requests submitted in this session.</td></tr>'}
-function clearActivity(){activity=[];renderActivity()}
-document.getElementById('csvFile').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{let lines=String(reader.result).split(/\r?\n/).filter(Boolean);let headers=lines[0].split(',');document.getElementById('uploadPreview').textContent=`Loaded ${f.name}: ${Math.max(0,lines.length-1)} data rows. Columns detected: ${headers.join(', ')}. This preview does not persist or upload the file.`;showToast('CSV preview loaded locally')};reader.readAsText(f)});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+  });
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const translationsDE = {
+  "Home":"Startseite", "About":"Über mich", "Education":"Ausbildung",
+  "Experience":"Berufserfahrung", "Skills":"Kompetenzen", "Projects":"Projekte",
+  "Contact":"Kontakt",
+  "WELCOME TO MY PROFESSIONAL PORTFOLIO":"WILLKOMMEN IN MEINEM PROFESSIONELLEN PORTFOLIO",
+  "Hi, I'm ":"Hallo, ich bin ",
+  "Junior Controller | Business Intelligence | Data Analytics":"Junior Controller | Business Intelligence | Datenanalyse",
+  "I am a Business Analyst and Operations professional with experience in financial and operational controlling, KPI reporting, Power BI dashboards, cost analysis and process optimization. I turn complex business data into meaningful insights that support informed decisions.":"Ich bin Business Analyst mit Erfahrung im Finanz- und operativen Controlling, KPI-Reporting, Power-BI-Dashboards, Kostenanalyse und Prozessoptimierung. Ich verwandle komplexe Geschäftsdaten in aussagekräftige Erkenntnisse, die fundierte Entscheidungen unterstützen.",
+  "Download CV":"Lebenslauf herunterladen", "Contact Me":"Kontaktieren Sie mich",
+  "Nürnberg, Germany":"Nürnberg, Deutschland",
+  "Open to Full-time Opportunities":"Offen für Vollzeitpositionen",
+  "Willing to Relocate":"Umzugsbereit",
+  "Financial Controlling • Business Analytics • Operational Excellence":"Finanzcontrolling • Business Analytics • Operational Excellence",
+  "Get to know me":"Lernen Sie mich kennen", "About Me":"Über mich",
+  "Combining analytical thinking, technical knowledge and business understanding.":"Analytisches Denken, technisches Wissen und betriebswirtschaftliches Verständnis verbinden.",
+  "Turning Data Into Business Insights":"Daten in geschäftliche Erkenntnisse verwandeln",
+  "I am a Junior Controller with a background in business analytics, production engineering and operational excellence. My professional experience includes KPI and performance analysis, cost controlling, reporting automation, forecasting support and cross-functional collaboration.":"Ich bin Junior Controller mit einem Hintergrund in Business Analytics, Produktionstechnik und Operational Excellence. Meine Berufserfahrung umfasst KPI- und Leistungsanalysen, Kostencontrolling, Reporting-Automatisierung, Unterstützung bei Forecasts und bereichsübergreifende Zusammenarbeit.",
+  "I enjoy working with data, identifying opportunities for improvement and translating complex information into transparent reports that support business decisions. I am currently seeking a full-time opportunity where I can contribute my analytical and technical skills.":"Ich arbeite gerne mit Daten, identifiziere Verbesserungspotenziale und überführe komplexe Informationen in transparente Berichte, die Geschäftsentscheidungen unterstützen. Derzeit suche ich eine Vollzeitposition, in der ich meine analytischen und technischen Fähigkeiten einbringen kann.",
+  "My Professional Focus":"Meine fachlichen Schwerpunkte",
+  "Financial controlling, business intelligence, reporting, data integration and continuous process improvement.":"Finanzcontrolling, Business Intelligence, Reporting, Datenintegration und kontinuierliche Prozessverbesserung.",
+  "Finance":"Finanzen", "Controlling & Analysis":"Controlling & Analyse",
+  "Analytics":"Analytik", "BI & Reporting":"BI & Reporting",
+  "Technology":"Technologie", "Power BI & SAP":"Power BI & SAP",
+  "Operations":"Betrieb", "Process Excellence":"Prozessexzellenz",
+  "Academic journey":"Akademischer Werdegang", "Education":"Ausbildung",
+  "My educational foundation in operational excellence, engineering and business analytics.":"Meine akademische Grundlage in Operational Excellence, Ingenieurwesen und Business Analytics.",
+  "MBA – Operational Excellence":"MBA – Operational Excellence",
+  "Strategic & Financial Management":"Strategisches & Finanzmanagement",
+  "Business Analytics":"Business Analytics", "Supply Chain Management":"Supply-Chain-Management",
+  "Project Management & Process Improvement":"Projektmanagement & Prozessverbesserung",
+  "Bachelor in Production Engineering":"Bachelor in Produktionstechnik",
+  "Diploma in Mechanical Engineering":"Diplom in Maschinenbau",
+  "Career journey":"Beruflicher Werdegang", "Professional Experience":"Berufserfahrung",
+  "Practical experience across controlling, business intelligence, project management and operations.":"Praktische Erfahrung in den Bereichen Controlling, Business Intelligence, Projektmanagement und Operations.",
+  "Developed Power BI dashboards for revenue, inventory, production and operational KPIs.":"Entwicklung von Power-BI-Dashboards für Umsatz-, Bestands-, Produktions- und operative KPIs.",
+  "Analysed Operating Profit, Gross Profit, Inventory-to-Sales Ratio and Book-to-Bill.":"Analyse von Betriebsergebnis, Bruttogewinn, Lagerumschlag im Verhältnis zum Umsatz und Book-to-Bill.",
+  "Integrated SAP, SQL, Excel and SharePoint data into centralized reporting solutions.":"Integration von SAP-, SQL-, Excel- und SharePoint-Daten in zentrale Reporting-Lösungen.",
+  "Supported forecasting, planning and plan-versus-actual variance analysis.":"Unterstützung bei Forecasting, Planung und Soll-Ist-Abweichungsanalysen.",
+  "Standardized KPI definitions and reporting processes across international business units.":"Standardisierung von KPI-Definitionen und Reporting-Prozessen über internationale Geschäftsbereiche hinweg.",
+  "Automated reporting with Power Query, Power BI and Power Automate.":"Automatisierung des Reportings mit Power Query, Power BI und Power Automate.",
+  "Supported ESG reporting covering electricity, fuel and CO₂ metrics.":"Unterstützung des ESG-Reportings zu Strom-, Kraftstoff- und CO₂-Kennzahlen.",
+  "Developed and maintained Power BI dashboards for project controlling and KPI reporting.":"Entwicklung und Pflege von Power-BI-Dashboards für Projektcontrolling und KPI-Reporting.",
+  "Analysed project, production and cost data to evaluate efficiency and performance.":"Analyse von Projekt-, Produktions- und Kostendaten zur Bewertung von Effizienz und Leistung.",
+  "Monitored Prototype Costs, Unwanted Costs and Engineering Efficiency.":"Überwachung von Prototypenkosten, unerwünschten Kosten und Engineering-Effizienz.",
+  "Prepared project status reports and KPI evaluations for management reviews.":"Erstellung von Projektstatusberichten und KPI-Auswertungen für Management-Reviews.",
+  "Standardized reporting structures across Finance, Engineering, HR and Project Management.":"Standardisierung der Reporting-Strukturen in Finance, Engineering, HR und Projektmanagement.",
+  "Supported process improvement and data-driven decision-making.":"Unterstützung von Prozessverbesserungen und datenbasierten Entscheidungen.",
+  "Coordinated production and engineering projects from requirements through implementation.":"Koordination von Produktions- und Engineering-Projekten von der Anforderung bis zur Umsetzung.",
+  "Analysed production, project costs and operational data.":"Analyse von Produktions-, Projektkosten- und operativen Daten.",
+  "Created KPI evaluations for production efficiency and equipment utilization.":"Erstellung von KPI-Auswertungen zur Produktionseffizienz und Anlagenauslastung.",
+  "Supported cost breakdowns and project calculations.":"Unterstützung bei Kostenaufschlüsselungen und Projektkalkulationen.",
+  "Coordinated Engineering, Procurement, Production and Quality teams.":"Koordination der Bereiche Engineering, Einkauf, Produktion und Qualität.",
+  "Supported root-cause analysis, continuous improvement and production planning.":"Unterstützung von Ursachenanalysen, kontinuierlicher Verbesserung und Produktionsplanung.",
+  "Internship":"Praktikum",
+  "Supported KPI reporting, performance tracking and project documentation.":"Unterstützung des KPI-Reportings, der Leistungskontrolle und der Projektdokumentation.",
+  "Performed data validation and prepared structured reports.":"Durchführung von Datenvalidierungen und Erstellung strukturierter Berichte.",
+  "Supported technical project and documentation activities.":"Unterstützung technischer Projekt- und Dokumentationsaufgaben.",
+  "What I work with":"Meine Fachkenntnisse", "Skills & Expertise":"Kompetenzen & Fachwissen",
+  "A combination of financial knowledge, analytical capabilities and technical tools.":"Eine Kombination aus Finanzwissen, analytischen Fähigkeiten und technischen Werkzeugen.",
+  "Controlling & Business Analysis":"Controlling & Businessanalyse",
+  "Financial Controlling":"Finanzcontrolling", "KPI Analysis":"KPI-Analyse",
+  "Forecasting Support":"Forecast-Unterstützung", "Variance Analysis":"Abweichungsanalyse",
+  "Cost Analysis":"Kostenanalyse", "Management Reporting":"Management-Reporting",
+  "Dashboard Development":"Dashboard-Entwicklung", "Data Modelling":"Datenmodellierung",
+  "Data Validation":"Datenvalidierung", "ERP, Databases & Tools":"ERP, Datenbanken & Tools",
+  "Microsoft Excel":"Microsoft Excel", "Operations & Improvement":"Operations & Verbesserung",
+  "Supply Chain Analysis":"Supply-Chain-Analyse", "Inventory Monitoring":"Bestandsüberwachung",
+  "Production Analysis":"Produktionsanalyse", "Root Cause Analysis":"Ursachenanalyse",
+  "Process Optimization":"Prozessoptimierung", "Cross-functional Collaboration":"Bereichsübergreifende Zusammenarbeit",
+  "How I can contribute":"Mein möglicher Beitrag", "Professional Expertise":"Fachliche Schwerpunkte",
+  "Areas where I can contribute to business performance and operational efficiency.":"Bereiche, in denen ich zur Unternehmensleistung und operativen Effizienz beitragen kann.",
+  "Financial reporting, cost analysis, forecasting support and variance analysis.":"Finanzreporting, Kostenanalyse, Forecast-Unterstützung und Abweichungsanalyse.",
+  "Power BI & Reporting":"Power BI & Reporting",
+  "Business dashboards, KPI tracking and interactive data visualization.":"Business-Dashboards, KPI-Tracking und interaktive Datenvisualisierung.",
+  "KPI Performance Analysis":"KPI-Performanceanalyse",
+  "Monitoring business and operational metrics to support decisions.":"Überwachung betriebswirtschaftlicher und operativer Kennzahlen zur Entscheidungsunterstützung.",
+  "Cost Controlling":"Kostencontrolling",
+  "Project cost analysis, cost monitoring and optimization support.":"Projektkostenanalyse, Kostenüberwachung und Unterstützung bei Optimierungen.",
+  "Reporting Automation":"Reporting-Automatisierung",
+  "Streamlining recurring reporting with Power Query and Power Automate.":"Effizientere wiederkehrende Reportings mit Power Query und Power Automate.",
+  "Operational Excellence":"Operational Excellence",
+  "Process analysis, root-cause analysis and continuous improvement.":"Prozessanalyse, Ursachenanalyse und kontinuierliche Verbesserung.",
+  "Selected professional work":"Ausgewählte Projekte", "Featured Projects & Work Highlights":"Ausgewählte Projekte & Arbeitsschwerpunkte",
+  "Examples of analytical and reporting solutions developed through my professional experience.":"Beispiele für analytische Lösungen und Reporting-Lösungen aus meiner Berufspraxis.",
+  "EBOM Efficiency & Process Cost Reduction":"EBOM-Effizienz & Prozesskostenreduzierung",
+  "Optimised the EBOM creation and validation process through root-cause analysis, SAP ERP data extraction and Power BI dashboards. Focused on reducing process failures, avoiding unnecessary EBOM version creation costs and improving departmental tracking.":"Optimierung des EBOM-Erstellungs- und Validierungsprozesses durch Ursachenanalyse, SAP-ERP-Datenextraktion und Power-BI-Dashboards. Der Fokus lag auf der Reduzierung von Prozessfehlern, der Vermeidung unnötiger Kosten durch neue EBOM-Versionen und einer verbesserten Nachverfolgung zwischen den Abteilungen.",
+  "Process Optimisation":"Prozessoptimierung", "Fishbone Analysis":"Ishikawa-Analyse",
+  "View Project Details":"Projektdetails ansehen",
+  "Automated Reporting Solutions":"Automatisierte Reporting-Lösungen",
+  "Automation of recurring reporting processes, data validation and reporting workflows.":"Automatisierung wiederkehrender Reporting-Prozesse, Datenvalidierung und Reporting-Workflows.",
+  "SAP & SQL Data Integration":"SAP- & SQL-Datenintegration",
+  "Integration of SAP, SQL, Excel and SharePoint data into centralized reporting solutions.":"Integration von SAP-, SQL-, Excel- und SharePoint-Daten in zentrale Reporting-Lösungen.",
+  "Project Cost & Performance Analysis":"Projektkosten- & Leistungsanalyse",
+  "Analysis of project costs, prototype costs, engineering efficiency and operational performance indicators.":"Analyse von Projektkosten, Prototypenkosten, Engineering-Effizienz und operativen Leistungskennzahlen.",
+  "ESG & Sustainability Reporting":"ESG- & Nachhaltigkeitsreporting",
+  "Support for ESG analysis and reporting of electricity, fuel consumption and CO₂ metrics.":"Unterstützung bei ESG-Analysen und beim Reporting von Stromverbrauch, Kraftstoffverbrauch und CO₂-Kennzahlen.",
+  "Communication":"Kommunikation", "Languages":"Sprachen",
+  "Proficiency: C1":"Sprachniveau: C1", "Proficiency: B1":"Sprachniveau: B1",
+  "Beyond Work":"Außerhalb des Berufs", 
+  "I believe discipline, consistency and continuous learning are essential for personal and professional growth.":"Ich bin überzeugt, dass Disziplin, Beständigkeit und kontinuierliches Lernen wesentlich für die persönliche und berufliche Entwicklung sind.",
+  "Trekking":"Wandern", "Exercise & Fitness":"Sport & Fitness",
+  "Continuous Learning":"Kontinuierliches Lernen",
+  "\"Discipline is the key to success.\"":"„Disziplin ist der Schlüssel zum Erfolg.“",
+  "Let's connect":"Lassen Sie uns in Kontakt treten", "Open to full-time opportunities in Controlling, Finance and Business Intelligence.":"Offen für Vollzeitpositionen in Controlling, Finance und Business Intelligence.",
+  "Get In Touch":"Kontakt aufnehmen",
+  "Feel free to contact me for professional opportunities and collaboration.":"Kontaktieren Sie mich gerne bezüglich beruflicher Möglichkeiten und Zusammenarbeit.",
+  "Location":"Standort", "Find me on LinkedIn":"Finden Sie mich auf LinkedIn",
+  "Send Me a Message":"Nachricht senden", "Your Name":"Ihr Name",
+  "Enter your name":"Namen eingeben", "Your Email":"Ihre E-Mail-Adresse",
+  "Enter your email":"E-Mail-Adresse eingeben", "Subject":"Betreff",
+  "Enter subject":"Betreff eingeben", "Message":"Nachricht",
+  "Write your message...":"Schreiben Sie Ihre Nachricht...",
+  "Send Message":"Nachricht senden",
+  "This form opens your default email application. It does not send messages directly from the website.":"Dieses Formular öffnet Ihr Standard-E-Mail-Programm. Nachrichten werden nicht direkt über die Website versendet.",
+  ". All rights reserved.":". Alle Rechte vorbehalten.",
+  "Designed with professionalism, discipline and purpose.":"Mit Professionalität, Disziplin und Zielstrebigkeit gestaltet."
+};
+
+const originalTextNodes = new Map();
+const originalPlaceholders = new Map();
+
+function setLanguage(language) {
+  const isGerman = language === 'de';
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+
+  while ((node = walker.nextNode())) {
+    if (!originalTextNodes.has(node)) {
+      originalTextNodes.set(node, node.nodeValue);
+    }
+    const original = originalTextNodes.get(node);
+    const trimmed = original.trim();
+    if (!trimmed) continue;
+
+    const translated = isGerman ? translationsDE[trimmed] : trimmed;
+    if (translated !== undefined) {
+      const leading = original.match(/^\s*/)?.[0] || '';
+      const trailing = original.match(/\s*$/)?.[0] || '';
+      node.nodeValue = leading + translated + trailing;
+    }
+  }
+
+  document.querySelectorAll('[placeholder]').forEach(el => {
+    if (!originalPlaceholders.has(el)) {
+      originalPlaceholders.set(el, el.getAttribute('placeholder'));
+    }
+    const original = originalPlaceholders.get(el);
+    el.setAttribute('placeholder',
+      isGerman ? (translationsDE[original] || original) : original
+    );
+  });
+
+  document.documentElement.lang = language;
+  const enButton = document.getElementById('langEN');
+  const deButton = document.getElementById('langDE');
+  enButton.classList.toggle('active', !isGerman);
+  deButton.classList.toggle('active', isGerman);
+  enButton.setAttribute('aria-pressed', String(!isGerman));
+  deButton.setAttribute('aria-pressed', String(isGerman));
+}
+
+document.getElementById('langEN').addEventListener('click', () => setLanguage('en'));
+document.getElementById('langDE').addEventListener('click', () => setLanguage('de'));
 </script>
+
 </body>
 </html>
