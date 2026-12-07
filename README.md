@@ -78,4 +78,4 @@ I aim to contribute to organisations by combining business understanding, analyt
 ## 📬 Connect With Me
 
 - **GitHub:** [Shreedas07](https://github.com/Shreedas07)
-- **Portfolio:** [Shreedas Maral Portfolio](https://shre
+- **Portfolio:** (https://shreedas07.github.io/Shreedas-Maral/)
